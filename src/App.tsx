@@ -6,6 +6,7 @@ import {
   ArrowUpRightIcon,
   BriefcaseIcon,
   CheckIcon,
+  CodeIcon,
   CopyIcon,
   GitHubIcon,
   GlobeIcon,
@@ -22,6 +23,7 @@ import {
   RetroWindow,
 } from './components/RetroUI';
 import {
+  FEATURED_PROJECTS,
   INFO_CARDS,
   PORTFOLIO_PROFILE,
   QUICK_LINKS,
@@ -179,32 +181,50 @@ export function App() {
         const items = group.querySelectorAll('.gsap-reveal-item');
         if (items.length === 0) return;
         gsap.from(items, {
-          y: 14,
+          y: 18,
           opacity: 0,
-          duration: 0.36,
-          stagger: 0.06,
+          duration: 0.4,
+          stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 88%',
+            start: 'top 84%',
             once: true,
           },
         });
       });
 
-      gsap.from('.gsap-timeline-spine', {
-        scaleY: 0,
-        transformOrigin: 'top center',
-        duration: 0.65,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '#experience',
-          start: 'top 82%',
-          once: true,
-        },
+      gsap.utils.toArray<HTMLElement>('.gsap-timeline-card').forEach((card) => {
+        gsap.from(card, {
+          y: 18,
+          opacity: 0,
+          duration: 0.4,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 86%',
+            once: true,
+          },
+        });
       });
+
+      gsap.fromTo(
+        '.gsap-timeline-spine',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          transformOrigin: 'top center',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.gsap-timeline-track',
+            start: 'top 72%',
+            end: 'bottom 68%',
+            scrub: 0.35,
+          },
+        },
+      );
     }, rootRef);
 
     return () => {
@@ -213,6 +233,14 @@ export function App() {
       ctx.revert();
     };
   }, []);
+
+  // Keep ScrollTrigger measurements synced when timeline filters or logs toggle
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [trackFilter, expandedRoles]);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -360,6 +388,12 @@ export function App() {
               className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               ./timeline
+            </a>
+            <a
+              href="#projects"
+              className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              ./projects
             </a>
           </nav>
 
@@ -655,10 +689,7 @@ export function App() {
         </section>
 
         {/* Work Experience Timeline */}
-        <section
-          id="experience"
-          className="gsap-reveal-group mt-16 scroll-mt-24 sm:mt-20"
-        >
+        <section id="experience" className="mt-16 scroll-mt-24 sm:mt-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs text-ink-soft">~/work-log</p>
@@ -705,7 +736,7 @@ export function App() {
             </div>
           </div>
 
-          <div className="relative ml-3 pl-7 sm:ml-4 sm:pl-9">
+          <div className="gsap-timeline-track relative ml-3 pl-7 sm:ml-4 sm:pl-9">
             <span
               className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-line"
               aria-hidden="true"
@@ -716,7 +747,7 @@ export function App() {
                 return (
                   <article
                     key={item.id}
-                    className="gsap-reveal-item relative"
+                    className="gsap-timeline-card relative"
                   >
                     {/* Timeline Node */}
                     <span
@@ -798,6 +829,80 @@ export function App() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* Selected Projects */}
+        <section
+          id="projects"
+          className="gsap-reveal-group mt-16 scroll-mt-24 sm:mt-20"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs text-ink-soft">~/projects</p>
+              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Selected Projects
+              </h2>
+            </div>
+            <RetroBadge>SHIPPED</RetroBadge>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {FEATURED_PROJECTS.map((project) => (
+              <div key={project.id} className="gsap-reveal-item">
+                <RetroCard
+                  interactive
+                  className="flex h-full flex-col justify-between p-5 sm:p-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-ink-soft">
+                        <CodeIcon size={15} />
+                        {project.year}
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-line bg-muted-paper px-2 py-0.5 font-mono text-[11px] font-medium text-ink"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-lg font-bold tracking-tight sm:text-xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-line pt-4">
+                    <RetroButton
+                      href={project.liveUrl}
+                      variant="primary"
+                      external
+                      className="min-h-[36px] px-3.5 py-1.5 text-xs"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRightIcon size={14} />
+                    </RetroButton>
+                    <RetroButton
+                      href={project.repoUrl}
+                      variant="secondary"
+                      external
+                      className="min-h-[36px] px-3.5 py-1.5 text-xs"
+                    >
+                      <GitHubIcon size={14} />
+                      <span>Source</span>
+                    </RetroButton>
+                  </div>
+                </RetroCard>
+              </div>
+            ))}
           </div>
         </section>
       </main>

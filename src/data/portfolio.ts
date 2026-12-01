@@ -28,6 +28,16 @@ export interface ExperienceItem {
   stack: string[];
 }
 
+export interface ProjectItem {
+  id: string;
+  title: string;
+  year: string;
+  description: string;
+  stack: string[];
+  liveUrl: string;
+  repoUrl: string;
+}
+
 export const PORTFOLIO_PROFILE = {
   handle: 'code_whix',
   monogram: 'CW',
@@ -163,5 +173,28 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Created reusable terminal-editorial layout templates and automated visual regression checks.',
     ],
     stack: ['React', 'Figma', 'CSS Grid', 'Playwright'],
+  },
+];
+
+export const FEATURED_PROJECTS: ProjectItem[] = [
+  {
+    id: 'proj-1',
+    title: 'RetroKit Registry',
+    year: '2026',
+    description:
+      'Copy-paste monochrome and terminal UI primitives built for Tailwind CSS v4 with full keyboard and ARIA support.',
+    stack: ['React', 'Tailwind v4', 'TypeScript'],
+    liveUrl: 'https://retroui.dev',
+    repoUrl: 'https://github.com',
+  },
+  {
+    id: 'proj-2',
+    title: 'ChronoLog CLI',
+    year: '2025',
+    description:
+      'A terminal-first work journal and changelog generator that exports clean Markdown timelines from git commits.',
+    stack: ['Node.js', 'TypeScript', 'SQLite'],
+    liveUrl: 'https://example.com',
+    repoUrl: 'https://github.com',
   },
 ];
