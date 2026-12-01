@@ -503,22 +503,22 @@ export function App() {
         </button>
       </div>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pt-28">
+      <main className="relative z-10 mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pt-28">
         {/* Hero Section */}
-        <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <section className="grid min-h-[66svh] grid-cols-1 content-center items-start gap-8 py-6 lg:min-h-0 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-0">
           <div className="lg:col-span-7">
             <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {PORTFOLIO_PROFILE.handle}
             </h1>
-            <p className="gsap-hero-item mt-3.5 font-mono text-sm font-bold text-ink sm:text-base">
+            <p className="gsap-hero-item mt-4 font-mono text-sm font-bold text-ink sm:text-base">
               <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
             </p>
 
-            <p className="gsap-hero-item mt-5 max-w-xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:text-base">
+            <p className="gsap-hero-item mt-6 max-w-xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:text-base">
               {PORTFOLIO_PROFILE.bio}
             </p>
 
-            <div className="gsap-hero-item mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
+            <div className="gsap-hero-item mt-8 flex flex-wrap items-center gap-3.5">
               <RetroButton
                 href="#experience"
                 variant="primary"
@@ -628,7 +628,7 @@ export function App() {
         </section>
 
         {/* Info Cards Section */}
-        <section id="info" className="gsap-reveal-group mt-12 scroll-mt-16 sm:mt-20">
+        <section id="info" className="gsap-reveal-group mt-16 scroll-mt-16 sm:mt-24">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs text-ink-soft">~/info-cards</p>
