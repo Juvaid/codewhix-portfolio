@@ -90,6 +90,7 @@ export function App() {
   const bgmButtonRef = useRef<HTMLButtonElement>(null);
   const toastTimerRef = useRef<number | null>(null);
   const [isClient, setIsClient] = useState(false);
+  const [hideStickyDock, setHideStickyDock] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
@@ -101,6 +102,22 @@ export function App() {
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     setIsClient(true);
+  }, []);
+
+  // Auto-hide center-bottom sticky dock when scrolled to the footer
+  useEffect(() => {
+    const checkScrollBottom = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      setHideStickyDock(docHeight - scrollBottom < 180);
+    };
+    checkScrollBottom();
+    window.addEventListener('scroll', checkScrollBottom, { passive: true });
+    window.addEventListener('resize', checkScrollBottom, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkScrollBottom);
+      window.removeEventListener('resize', checkScrollBottom);
+    };
   }, []);
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
     'exp-1': true,
@@ -428,8 +445,14 @@ export function App() {
         </Suspense>
       ) : null}
 
-      {/* Floating Sticky Controls (Thumb-reachable bottom-right on mobile, top-right on desktop) */}
-      <div className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1 border-2 border-ink/80 bg-card/90 p-1 retro-shadow-sm backdrop-blur-xs sm:bottom-auto sm:top-4">
+      {/* Floating Sticky Controls (Center-bottom dock, auto-hides near footer) */}
+      <div
+        className={`fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-1 border-2 border-ink/80 bg-card/90 p-1 retro-shadow-sm backdrop-blur-xs retro-transition transition-[opacity,transform] ${
+          hideStickyDock
+            ? 'pointer-events-none translate-y-4 opacity-0'
+            : 'translate-y-0 opacity-100'
+        }`}
+      >
         <button
           ref={bgmButtonRef}
           type="button"
@@ -968,7 +991,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-toast-enter fixed bottom-18 right-4 z-50 flex items-center gap-3 border-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold text-paper retro-shadow sm:bottom-5 sm:right-5"
+          className="animate-toast-enter fixed bottom-18 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap border-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold text-paper retro-shadow sm:bottom-5 sm:left-auto sm:right-5 sm:translate-x-0"
         >
           <CheckIcon size={15} />
           <span>{toastMessage}</span>
