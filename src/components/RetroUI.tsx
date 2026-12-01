@@ -139,7 +139,7 @@ export function RetroButton({
   external = false,
   ariaLabel,
 }: RetroButtonProps) {
-  const baseClass = `inline-flex min-h-[40px] items-center justify-center gap-2 border-2 px-4 py-2 font-mono text-xs sm:text-sm font-bold retro-shadow-sm retro-transition transition-[transform,background-color,border-color,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:scale-[0.98] active:shadow-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${buttonVariantMap[variant]} ${className}`;
+  const baseClass = `inline-flex min-h-[40px] items-center justify-center gap-2 border-2 px-3 py-2 font-mono text-xs sm:text-sm font-bold retro-shadow-sm retro-transition transition-[transform,background-color,border-color,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:scale-[0.98] active:shadow-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${buttonVariantMap[variant]} ${className}`;
 
   if (href) {
     return (

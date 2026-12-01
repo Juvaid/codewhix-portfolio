@@ -507,7 +507,7 @@ export function App() {
         {/* Hero Section */}
         <section className="grid min-h-[66svh] grid-cols-1 content-center items-start gap-8 py-6 lg:min-h-0 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-0">
           <div className="lg:col-span-7">
-            <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="gsap-hero-wipe font-display text-[44px] font-bold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
               {PORTFOLIO_PROFILE.handle}
             </h1>
             <p className="gsap-hero-item mt-4 font-mono text-sm font-bold text-ink sm:text-base">
