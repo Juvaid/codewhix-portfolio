@@ -7,7 +7,6 @@ import {
   BriefcaseIcon,
   CheckIcon,
   CodeIcon,
-  CopyIcon,
   GitHubIcon,
   GlobeIcon,
   LinkedInIcon,
@@ -486,19 +485,6 @@ export function App() {
                 <GitHubIcon size={16} />
                 <span>GitHub</span>
                 <ArrowUpRightIcon size={15} />
-              </RetroButton>
-              <RetroButton onClick={handleCopyEmail} variant="secondary">
-                {copiedEmail ? (
-                  <>
-                    <CheckIcon size={15} />
-                    <span>Email Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <CopyIcon size={15} />
-                    <span>{PORTFOLIO_PROFILE.email}</span>
-                  </>
-                )}
               </RetroButton>
             </div>
           </div>
