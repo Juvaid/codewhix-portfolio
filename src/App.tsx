@@ -253,6 +253,21 @@ export function App() {
             once: true,
           },
         });
+
+        const node = card.querySelector('.gsap-timeline-node');
+        if (node) {
+          gsap.to(node, {
+            backgroundColor: '#E07A38',
+            borderColor: '#E07A38',
+            duration: 0.18,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 68%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+        }
       });
 
       gsap.fromTo(
@@ -264,8 +279,8 @@ export function App() {
           ease: 'none',
           scrollTrigger: {
             trigger: '.gsap-timeline-track',
-            start: 'top 78%',
-            end: 'bottom 70%',
+            start: 'top 68%',
+            end: 'bottom 68%',
             scrub: 0.15,
           },
         },
@@ -796,11 +811,7 @@ export function App() {
                   >
                     {/* Timeline Node */}
                     <span
-                      className={`absolute -left-[35px] top-6 z-10 flex h-4 w-4 items-center justify-center border-2 sm:-left-[43px] ${
-                        idx === 0
-                          ? 'border-accent bg-accent'
-                          : 'border-ink bg-paper'
-                      }`}
+                      className="gsap-timeline-node absolute -left-[35px] top-6 z-10 flex h-4 w-4 items-center justify-center border-2 border-ink bg-paper sm:-left-[43px]"
                       aria-hidden="true"
                     />
 
