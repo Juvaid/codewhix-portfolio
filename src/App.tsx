@@ -453,10 +453,10 @@ export function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1.5 font-display text-sm font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
-            <span className="font-mono text-xs text-ink-soft">[cw]</span>
-            <span>{PORTFOLIO_PROFILE.handle}</span>
+            <span className="font-mono text-sm font-bold text-ink">[cw]</span>
             <span
               className="animate-cursor inline-block h-3.5 w-1.5 bg-ink"
               aria-hidden="true"
@@ -527,17 +527,18 @@ export function App() {
             <RetroButton
               onClick={handleCopyEmail}
               variant="secondary"
-              className="min-h-[36px] px-3 py-1.5 text-xs"
+              ariaLabel="Copy email address"
+              className="min-h-[36px] px-2.5 py-1.5 text-xs sm:px-3"
             >
               {copiedEmail ? (
                 <>
-                  <CheckIcon size={14} />
-                  <span>Copied</span>
+                  <CheckIcon size={15} />
+                  <span className="hidden sm:inline">Copied</span>
                 </>
               ) : (
                 <>
-                  <MailIcon size={14} />
-                  <span>Contact</span>
+                  <MailIcon size={15} />
+                  <span className="hidden sm:inline">Contact</span>
                 </>
               )}
             </RetroButton>
@@ -549,16 +550,6 @@ export function App() {
         {/* Hero Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="gsap-hero-item mb-5 flex flex-wrap items-center gap-2.5">
-              <RetroBadge inverted>
-                <span
-                  className="animate-cursor h-2 w-2 bg-paper"
-                  aria-hidden="true"
-                />
-                {PORTFOLIO_PROFILE.availability}
-              </RetroBadge>
-            </div>
-
             <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {heroTitle}
             </h1>
