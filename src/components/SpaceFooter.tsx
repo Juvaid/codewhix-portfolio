@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Dithering } from '@paper-design/shaders-react';
 import { ArrowUpRightIcon, TerminalIcon } from './Icons';
 import { RetroButton } from './RetroUI';
 import { PORTFOLIO_PROFILE } from '../data/portfolio';
@@ -71,47 +70,8 @@ export function SpaceFooter({ soundEnabled, onCopyEmail }: SpaceFooterProps) {
   const activeText = TRANSMISSIONS[phraseIdx].slice(0, typedChars);
 
   return (
-    <footer className="relative z-10 mt-20 overflow-hidden border-t-2 border-ink/80 bg-card">
-      {/* Layered Paper Design Warp Dither Shaders: Copper Midtones + Bright Warm Highlights */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-      >
-        <div className="absolute inset-0 opacity-45">
-          <Dithering
-            colorBack="#0B0A09"
-            colorFront="#8A3E18"
-            shape="warp"
-            type="8x8"
-            size={2}
-            speed={reducedMotion ? 0 : 0.35}
-            scale={1.1}
-            style={{ width: '100%', height: '100%' }}
-          />
-        </div>
-        <div className="absolute inset-0 opacity-35">
-          <Dithering
-            colorBack="#00000000"
-            colorFront="#F5CFA0"
-            shape="warp"
-            type="8x8"
-            size={2}
-            speed={reducedMotion ? 0 : 0.45}
-            scale={0.78}
-            rotation={42}
-            style={{ width: '100%', height: '100%' }}
-          />
-        </div>
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to right, rgba(11,10,9,0.72) 0%, rgba(11,10,9,0.28) 55%, rgba(11,10,9,0.68) 100%)',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+    <footer className="relative z-10 mt-20 border-t-2 border-ink/80 bg-paper/75 backdrop-blur-xs">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
           {/* Left: Identity & Playful Telemetry */}
           <div className="md:col-span-6">
