@@ -55,6 +55,23 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
 ];
 
 const SCRAMBLE_GLYPHS = '_#x01/\\*+-';
+const BGM_PREF_KEY = 'code_whix_bgm_pref';
+
+function readBgmPref(): 'on' | 'off' {
+  try {
+    return window.localStorage.getItem(BGM_PREF_KEY) === 'off' ? 'off' : 'on';
+  } catch {
+    return 'on';
+  }
+}
+
+function writeBgmPref(pref: 'on' | 'off'): void {
+  try {
+    window.localStorage.setItem(BGM_PREF_KEY, pref);
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
 
 function renderLinkIcon(category: SocialLink['category'], id: string) {
   if (id === 'github') return <GitHubIcon size={18} />;
@@ -66,11 +83,15 @@ function renderLinkIcon(category: SocialLink['category'], id: string) {
 
 export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const bgmButtonRef = useRef<HTMLButtonElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [heroTitle, setHeroTitle] = useState(PORTFOLIO_PROFILE.handle);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
-  const [bgmStatus, setBgmStatus] = useState<BgmStatus>('off');
+  const [bgmStatus, setBgmStatus] = useState<BgmStatus>(() =>
+    readBgmPref() === 'off' ? 'off' : 'armed',
+  );
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
     'exp-1': true,
     'exp-2': true,
@@ -81,8 +102,15 @@ export function App() {
     INITIAL_TERMINAL_LOG,
   );
 
-  // Attempt ambient terminal music on load; if autoplay is blocked, unlock on first gesture
+  // Attempt ambient terminal music on load (if preference is 'on');
+  // if autoplay is blocked, unlock on first gesture outside the BGM toggle button
   useEffect(() => {
+    if (readBgmPref() === 'off') {
+      ambientSynth.stop();
+      setBgmStatus('off');
+      return;
+    }
+
     let active = true;
     let unlocked = false;
 
@@ -99,8 +127,14 @@ export function App() {
 
     void tryStart();
 
-    const handleFirstGesture = async () => {
-      if (unlocked) return;
+    const handleFirstGesture = async (e: Event) => {
+      if (unlocked || readBgmPref() === 'off') return;
+      if (
+        e.target instanceof Node &&
+        bgmButtonRef.current?.contains(e.target)
+      ) {
+        return;
+      }
       const state = await ambientSynth.start();
       if (!active) return;
       if (state === 'playing') {
@@ -111,8 +145,8 @@ export function App() {
       window.removeEventListener('keydown', handleFirstGesture);
     };
 
-    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    window.addEventListener('keydown', handleFirstGesture, { once: true });
+    window.addEventListener('pointerdown', handleFirstGesture);
+    window.addEventListener('keydown', handleFirstGesture);
 
     return () => {
       active = false;
@@ -121,6 +155,18 @@ export function App() {
       window.removeEventListener('keydown', handleFirstGesture);
     };
   }, []);
+
+  // Dismiss toast on Escape key
+  useEffect(() => {
+    if (!toastMessage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setToastMessage(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toastMessage]);
 
   // Hero glyph-scramble + GSAP clip-path wipe & on-scroll staggered animations
   useEffect(() => {
@@ -242,9 +288,13 @@ export function App() {
   }, [trackFilter, expandedRoles]);
 
   const showToast = (message: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(message);
-    window.setTimeout(() => {
-      setToastMessage((prev) => (prev === message ? null : prev));
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
     }, 2400);
   };
 
@@ -263,9 +313,11 @@ export function App() {
   const handleToggleBgm = async () => {
     if (bgmStatus === 'playing') {
       ambientSynth.stop();
+      writeBgmPref('off');
       setBgmStatus('off');
       playRetroCue('toggle', true);
     } else {
+      writeBgmPref('on');
       const state = await ambientSynth.start();
       setBgmStatus(state === 'playing' ? 'playing' : 'armed');
       playRetroCue('confirm', true);
@@ -316,11 +368,13 @@ export function App() {
         .getElementById('experience')
         ?.scrollIntoView({ behavior: 'smooth' });
     } else if (cmd === 'music on' || cmd === 'bgm on') {
+      writeBgmPref('on');
       void ambientSynth.start().then((state) => {
         setBgmStatus(state === 'playing' ? 'playing' : 'armed');
       });
       lines = ['audio: ambient terminal synth enabled'];
     } else if (cmd === 'music off' || cmd === 'bgm off') {
+      writeBgmPref('off');
       ambientSynth.stop();
       setBgmStatus('off');
       lines = ['audio: ambient terminal synth muted'];
@@ -398,6 +452,7 @@ export function App() {
 
           <div className="flex items-center gap-2">
             <button
+              ref={bgmButtonRef}
               type="button"
               onClick={handleToggleBgm}
               aria-pressed={bgmStatus === 'playing'}

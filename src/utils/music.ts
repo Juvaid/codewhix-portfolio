@@ -1,6 +1,5 @@
 // Synthesized ambient retro terminal loop using Web Audio API (zero external audio files).
-// Respects browser autoplay rules: attempts start on load, and arms a one-time
-// pointer/key unlock if AudioContext starts in 'suspended' state.
+// Respects browser autoplay rules and clean suspend/resume on mute/unmute.
 
 const NOTES_HZ = [220.0, 261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66]; // A minor pentatonic
 
@@ -91,6 +90,10 @@ class AmbientTerminalSynth {
       // Autoplay blocked until user gesture
     }
 
+    if (ctx.state !== 'running') {
+      return 'armed';
+    }
+
     if (!this.running) {
       this.running = true;
       this.playStep();
@@ -99,7 +102,7 @@ class AmbientTerminalSynth {
       }, 650);
     }
 
-    return ctx.state === 'running' ? 'playing' : 'armed';
+    return 'playing';
   }
 
   stop(): void {
@@ -108,10 +111,18 @@ class AmbientTerminalSynth {
       window.clearInterval(this.intervalId);
       this.intervalId = null;
     }
+    if (this.ctx && this.ctx.state === 'running') {
+      void this.ctx.suspend();
+    }
   }
 
   getEnergy(): number {
-    if (!this.running || !this.analyser || !this.freqData || this.ctx?.state !== 'running') {
+    if (
+      !this.running ||
+      !this.analyser ||
+      !this.freqData ||
+      this.ctx?.state !== 'running'
+    ) {
       return 0;
     }
     this.analyser.getByteFrequencyData(this.freqData);
