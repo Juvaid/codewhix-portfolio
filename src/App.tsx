@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DitherCanvas, type DitherMode } from './components/DitherCanvas';
+import { DitherCanvas } from './components/DitherCanvas';
 import {
   ArrowUpRightIcon,
   BriefcaseIcon,
@@ -89,7 +89,6 @@ export function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
-  const [ditherMode, setDitherMode] = useState<DitherMode>('bh_4x4');
   const [bgmStatus, setBgmStatus] = useState<BgmStatus>(() =>
     readBgmPref() === 'off' ? 'off' : 'armed',
   );
@@ -379,26 +378,6 @@ export function App() {
       ambientSynth.stop();
       setBgmStatus('off');
       lines = ['audio: ambient terminal synth muted'];
-    } else if (cmd.startsWith('dither ')) {
-      const arg = cmd.replace('dither ', '').trim();
-      if (arg === 'bh4' || arg === '4x4') {
-        setDitherMode('bh_4x4');
-        lines = ['dither: blackhole 4x4 Bayer (warm copper)'];
-      } else if (arg === 'bh8' || arg === '8x8') {
-        setDitherMode('bh_8x8');
-        lines = ['dither: blackhole 8x8 Bayer (original tones)'];
-      } else if (arg === 'swirl') {
-        setDitherMode('swirl');
-        lines = ['dither: animated swirl 4x4'];
-      } else if (arg === 'sphere') {
-        setDitherMode('sphere');
-        lines = ['dither: animated sphere 4x4'];
-      } else if (arg === 'off') {
-        setDitherMode('off');
-        lines = ['dither: disabled'];
-      } else {
-        lines = ['usage: dither bh4 | bh8 | swirl | sphere | off'];
-      }
     } else {
       lines = [`zsh: command not found: ${cmd}. Try 'help'.`];
     }
@@ -423,8 +402,8 @@ export function App() {
 
   return (
     <div ref={rootRef} id="top" className="relative min-h-screen text-ink">
-      {/* Black Hole & Shader Dither Background */}
-      <DitherCanvas mode={ditherMode} />
+      {/* Black Hole 8x8 Bayer Dither Background */}
+      <DitherCanvas />
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xs">
@@ -974,44 +953,6 @@ export function App() {
           </div>
         </section>
       </main>
-
-      {/* Live Dither Mode Switcher */}
-      <div
-        role="group"
-        aria-label="Background dither mode"
-        className="fixed bottom-4 left-4 z-40 hidden items-center border border-line bg-card/90 p-1 font-mono text-[11px] backdrop-blur-xs sm:inline-flex"
-      >
-        <span className="px-2 font-bold text-ink-soft">DITHER:</span>
-        {(
-          [
-            { id: 'bh_4x4', label: 'BH 4x4' },
-            { id: 'bh_8x8', label: 'BH 8x8' },
-            { id: 'swirl', label: 'SWIRL' },
-            { id: 'sphere', label: 'SPHERE' },
-            { id: 'off', label: 'OFF' },
-          ] as const
-        ).map((opt) => {
-          const active = ditherMode === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => {
-                setDitherMode(opt.id);
-                playRetroCue('toggle', bgmStatus === 'playing');
-              }}
-              aria-pressed={active}
-              className={`cursor-pointer px-2 py-1 font-bold retro-transition transition-colors ${
-                active
-                  ? 'bg-accent text-[#0B0A09]'
-                  : 'text-ink-soft hover:text-ink'
-              }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
 
       {/* Retro Toast Notification */}
       {toastMessage ? (

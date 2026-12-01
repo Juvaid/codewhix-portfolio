@@ -1,35 +1,62 @@
-import { Dithering, ImageDithering } from '@paper-design/shaders-react';
+import { useEffect, useRef } from 'react';
+import { ImageDithering } from '@paper-design/shaders-react';
 
-export type DitherMode = 'bh_4x4' | 'bh_8x8' | 'swirl' | 'sphere' | 'off';
+export function DitherCanvas() {
+  const layerRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
 
-interface DitherCanvasProps {
-  mode: DitherMode;
-}
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    if (prefersReduced) return;
 
-export function DitherCanvas({ mode }: DitherCanvasProps) {
-  if (mode === 'off') {
-    return null;
-  }
+    const state = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+    let rafId = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      state.tx = e.clientX / Math.max(window.innerWidth, 1);
+      state.ty = e.clientY / Math.max(window.innerHeight, 1);
+    };
+
+    const tick = () => {
+      state.x += (state.tx - state.x) * 0.06;
+      state.y += (state.ty - state.y) * 0.06;
+
+      if (layerRef.current) {
+        const dx = (state.x - 0.5) * -18;
+        const dy = (state.y - 0.5) * -14;
+        layerRef.current.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(1.04)`;
+      }
+
+      if (glowRef.current) {
+        const gx = (state.x * 100).toFixed(2);
+        const gy = (state.y * 100).toFixed(2);
+        glowRef.current.style.background = `radial-gradient(420px circle at ${gx}% ${gy}%, rgba(242, 157, 82, 0.085) 0%, rgba(11, 10, 9, 0) 70%)`;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+  }, []);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {mode === 'bh_4x4' ? (
-        <ImageDithering
-          image="/blackhole.jpg"
-          colorBack="#0B0A09"
-          colorFront="#8A421A"
-          colorHighlight="#F29D52"
-          originalColors={false}
-          type="4x4"
-          size={3}
-          colorSteps={3}
-          fit="cover"
-          style={{ width: '100%', height: '100%', opacity: 0.48 }}
-        />
-      ) : mode === 'bh_8x8' ? (
+      <div
+        ref={layerRef}
+        className="h-full w-full will-change-transform"
+        style={{ transform: 'translate3d(0px, 0px, 0) scale(1.04)' }}
+      >
         <ImageDithering
           image="/blackhole.jpg"
           colorBack="#0B0A09"
@@ -42,29 +69,10 @@ export function DitherCanvas({ mode }: DitherCanvasProps) {
           fit="cover"
           style={{ width: '100%', height: '100%', opacity: 0.52 }}
         />
-      ) : mode === 'swirl' ? (
-        <Dithering
-          colorBack="#0B0A09"
-          colorFront="#C96A2E"
-          shape="swirl"
-          type="4x4"
-          size={3}
-          speed={0.45}
-          scale={0.9}
-          style={{ width: '100%', height: '100%', opacity: 0.34 }}
-        />
-      ) : (
-        <Dithering
-          colorBack="#0B0A09"
-          colorFront="#C96A2E"
-          shape="sphere"
-          type="4x4"
-          size={3}
-          speed={0.4}
-          scale={0.85}
-          style={{ width: '100%', height: '100%', opacity: 0.34 }}
-        />
-      )}
+      </div>
+
+      {/* Cursor-proximity warm glow */}
+      <div ref={glowRef} className="absolute inset-0" />
 
       {/* Subtle warm radial vignette so foreground typography stays crisp */}
       <div
