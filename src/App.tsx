@@ -12,6 +12,8 @@ import {
   LinkedInIcon,
   MailIcon,
   TerminalIcon,
+  VolumeOffIcon,
+  VolumeOnIcon,
 } from './components/Icons';
 import {
   RetroBadge,
@@ -156,20 +158,19 @@ export function App() {
       });
 
       gsap.from('.gsap-hero-item', {
-        y: 16,
+        y: 10,
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.06,
+        duration: 0.36,
+        stagger: 0.05,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
       gsap.from('.gsap-hero-window', {
-        y: 22,
+        y: 12,
         opacity: 0,
-        scale: 0.985,
-        duration: 0.5,
-        delay: 0.12,
+        duration: 0.4,
+        delay: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
@@ -178,16 +179,15 @@ export function App() {
         const items = group.querySelectorAll('.gsap-reveal-item');
         if (items.length === 0) return;
         gsap.from(items, {
-          y: 24,
+          y: 14,
           opacity: 0,
-          scale: 0.985,
-          duration: 0.48,
-          stagger: 0.09,
+          duration: 0.36,
+          stagger: 0.06,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 86%',
+            start: 'top 88%',
             once: true,
           },
         });
@@ -325,25 +325,23 @@ export function App() {
       <DitherCanvas />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b-2 border-ink/80 bg-paper/90 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xs">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 font-display text-sm font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center border-2 border-ink bg-ink text-xs font-bold text-paper retro-shadow-sm">
-              {PORTFOLIO_PROFILE.monogram}
-            </span>
+            <span className="font-mono text-xs text-ink-soft">[cw]</span>
             <span>{PORTFOLIO_PROFILE.handle}</span>
             <span
-              className="animate-cursor inline-block h-4 w-2 bg-ink"
+              className="animate-cursor inline-block h-3.5 w-1.5 bg-ink"
               aria-hidden="true"
             />
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft md:flex"
+            className="hidden items-center gap-7 font-mono text-xs font-medium tracking-wide text-ink-soft md:flex"
           >
             <a
               href="#info"
@@ -370,29 +368,44 @@ export function App() {
               type="button"
               onClick={handleToggleBgm}
               aria-pressed={bgmStatus === 'playing'}
-              aria-label="Toggle ambient terminal background music"
-              className={`min-h-[40px] cursor-pointer border-2 px-2.5 py-1.5 font-mono text-[11px] font-bold retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+              aria-label={
                 bgmStatus === 'playing'
-                  ? 'border-ink bg-ink text-paper'
-                  : 'border-line bg-card text-ink-soft hover:border-ink hover:text-ink'
+                  ? 'Mute ambient music'
+                  : 'Play ambient music'
+              }
+              title={
+                bgmStatus === 'playing'
+                  ? 'Ambient audio: ON'
+                  : bgmStatus === 'armed'
+                    ? 'Ambient audio: Click to play'
+                    : 'Ambient audio: OFF'
+              }
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center border retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                bgmStatus === 'playing'
+                  ? 'border-ink/80 bg-muted-paper text-ink'
+                  : 'border-transparent bg-transparent text-ink-soft hover:border-line hover:text-ink'
               }`}
             >
-              BGM:{bgmStatus === 'playing' ? 'ON' : bgmStatus === 'armed' ? 'READY' : 'OFF'}
+              {bgmStatus === 'playing' ? (
+                <VolumeOnIcon size={17} />
+              ) : (
+                <VolumeOffIcon size={17} />
+              )}
             </button>
 
             <RetroButton
               onClick={handleCopyEmail}
-              variant="primary"
-              className="px-3 py-1.5 text-xs sm:px-4 sm:py-2"
+              variant="secondary"
+              className="min-h-[36px] px-3 py-1.5 text-xs"
             >
               {copiedEmail ? (
                 <>
-                  <CheckIcon size={15} />
+                  <CheckIcon size={14} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
-                  <MailIcon size={15} />
+                  <MailIcon size={14} />
                   <span>Contact</span>
                 </>
               )}

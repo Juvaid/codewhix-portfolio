@@ -77,9 +77,9 @@ export function RetroCard({
 }: RetroCardProps) {
   return (
     <div
-      className={`border-2 border-ink/80 bg-card retro-shadow retro-transition transition-[transform,border-color,box-shadow] ${
+      className={`border-2 border-ink/75 bg-card retro-shadow retro-transition transition-[transform,border-color,box-shadow] ${
         interactive
-          ? 'hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-ink hover:shadow-[5px_5px_0_0_#F4F4F5] active:translate-x-0 active:translate-y-0 active:scale-[0.99]'
+          ? 'hover:-translate-y-0.5 hover:border-ink hover:shadow-[4px_4px_0_0_#3F3F46] active:translate-y-0 active:scale-[0.99]'
           : ''
       } ${className}`}
     >

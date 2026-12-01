@@ -64,8 +64,8 @@ const FRAGMENT_SHADER = `
 
     // Subtle pointer ripple & audio-reactive energy
     float dist = distance(uv, u_mouse);
-    float mouseGlow = smoothstep(0.45, 0.0, dist) * 0.22;
-    float lum = clamp(field * 0.52 + mouseGlow + u_audio * 0.18 - 0.12, 0.0, 1.0);
+    float mouseGlow = smoothstep(0.42, 0.0, dist) * 0.14;
+    float lum = clamp(field * 0.48 + mouseGlow + u_audio * 0.14 - 0.12, 0.0, 1.0);
 
     // Quantize to coarse 3px retro cells before 4x4 Bayer threshold
     vec2 ditherCoord = floor(gl_FragCoord.xy / 3.0);
@@ -74,7 +74,7 @@ const FRAGMENT_SHADER = `
 
     vec3 bg = vec3(0.035, 0.035, 0.043);
     vec3 fg = vec3(0.957, 0.957, 0.961);
-    vec3 color = mix(bg, fg, bit * 0.13);
+    vec3 color = mix(bg, fg, bit * 0.085);
 
     gl_FragColor = vec4(color, 1.0);
   }
