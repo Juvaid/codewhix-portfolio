@@ -91,7 +91,6 @@ export function App() {
   const toastTimerRef = useRef<number | null>(null);
   const [isClient, setIsClient] = useState(false);
   const [hideStickyDock, setHideStickyDock] = useState(false);
-  const [showMobileTerminal, setShowMobileTerminal] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
@@ -539,31 +538,10 @@ export function App() {
                 <ArrowUpRightIcon size={15} />
               </RetroButton>
             </div>
-
-            <div className="mt-4 lg:hidden">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowMobileTerminal((prev) => !prev);
-                  playRetroCue('toggle', bgmStatus === 'playing');
-                }}
-                aria-expanded={showMobileTerminal}
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 border border-line bg-card/85 px-3 py-1.5 font-mono text-xs font-bold text-ink-soft retro-transition transition-colors hover:border-ink hover:text-ink"
-              >
-                <TerminalIcon size={14} />
-                <span>
-                  {showMobileTerminal ? 'HIDE TERMINAL' : 'OPEN TTY1_SHELL.SH'}
-                </span>
-              </button>
-            </div>
           </div>
 
-          {/* Interactive Terminal Shell in Hero (hidden on mobile by default) */}
-          <div
-            className={`gsap-hero-window lg:col-span-5 lg:block ${
-              showMobileTerminal ? 'block' : 'hidden'
-            }`}
-          >
+          {/* Interactive Terminal Shell in Hero (desktop only) */}
+          <div className="gsap-hero-window hidden lg:col-span-5 lg:block">
             <RetroWindow
               title="TTY1_SHELL.SH"
               tag="INTERACTIVE"
