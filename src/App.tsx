@@ -52,7 +52,7 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
     id: 1,
     cmd: 'whoami',
     lines: [
-      'code_whix :: Full-Stack Developer, Hosting Specialist & Cybersecurity Student',
+      'code_whix :: Hosting Specialist & Cybersecurity Student',
       'focus: Cloud Hosting, Game Servers, Web Apps & Security Tooling',
     ],
   },
@@ -380,7 +380,7 @@ export function App() {
       ];
     } else if (cmd === 'whoami') {
       lines = [
-        'code_whix :: Full-Stack Developer, Hosting Specialist & Cybersecurity Student',
+        'code_whix :: Hosting Specialist & Cybersecurity Student',
         'focus: Cloud Hosting, Game Servers, Web Apps & Security Tooling',
       ];
     } else if (cmd === 'ls links/' || cmd === 'links') {
