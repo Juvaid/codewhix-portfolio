@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DitherCanvas } from './components/DitherCanvas';
 import { SpaceFooter } from './components/SpaceFooter';
+
+const DitherCanvas = lazy(() => import('./components/DitherCanvas'));
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -89,13 +90,16 @@ export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bgmButtonRef = useRef<HTMLButtonElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const [isClient, setIsClient] = useState(false);
   const [heroTitle, setHeroTitle] = useState(PORTFOLIO_PROFILE.handle);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
-  const [bgmStatus, setBgmStatus] = useState<BgmStatus>(() =>
-    readBgmPref() === 'off' ? 'off' : 'armed',
-  );
+  const [bgmStatus, setBgmStatus] = useState<BgmStatus>('off');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
     'exp-1': true,
     'exp-2': true,
@@ -433,8 +437,12 @@ export function App() {
 
   return (
     <div ref={rootRef} id="top" className="relative min-h-screen text-ink">
-      {/* Black Hole 8x8 Bayer Dither Background */}
-      <DitherCanvas />
+      {/* Black Hole 8x8 Bayer Dither Background (client-only WebGL chunk) */}
+      {isClient ? (
+        <Suspense fallback={null}>
+          <DitherCanvas />
+        </Suspense>
+      ) : null}
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xs">

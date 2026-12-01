@@ -106,3 +106,5 @@ export function DitherCanvas() {
     </div>
   );
 }
+
+export default DitherCanvas;
