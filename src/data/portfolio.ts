@@ -47,7 +47,7 @@ export const PORTFOLIO_PROFILE = {
   role: 'Systems Architect, Full-Stack Developer & Security Researcher',
   availability: 'STATUS: ONLINE',
   email: 'codewhix.dev@gmail.com',
-  bio: '6+ years in cloud hosting and game-server systems. Now building full-stack web apps, security tooling like sec//scan, and interning at LordCloud.',
+  bio: '6+ years in cloud hosting and game-server systems. Now building full-stack web apps, security tooling like sec//scan, interning at WPTI, and pursuing cybersecurity.',
 };
 
 export const QUICK_LINKS: SocialLink[] = [
