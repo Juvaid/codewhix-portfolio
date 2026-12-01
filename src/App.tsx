@@ -4,9 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DitherCanvas } from './components/DitherCanvas';
 import {
   ArrowUpRightIcon,
-  BriefcaseIcon,
   CheckIcon,
   CodeIcon,
+  GitBranchIcon,
   GitHubIcon,
   GlobeIcon,
   LinkedInIcon,
@@ -538,13 +538,13 @@ export function App() {
               <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
             </p>
 
-            <p className="gsap-hero-item mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
+            <p className="gsap-hero-item mt-5 max-w-2xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:text-base">
               {PORTFOLIO_PROFILE.bio}
             </p>
 
             <div className="gsap-hero-item mt-7 flex flex-wrap items-center gap-3.5">
               <RetroButton href="#experience" variant="primary">
-                <BriefcaseIcon size={16} />
+                <GitBranchIcon size={16} />
                 <span>git log --exp</span>
               </RetroButton>
               <RetroButton

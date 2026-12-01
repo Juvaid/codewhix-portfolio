@@ -1,7 +1,15 @@
-// Synthesized ambient retro terminal loop using Web Audio API (zero external audio files).
+// Deep-space ambient Web Audio synthesizer (detuned cosmic pads + feedback delay + sub drone).
 // Respects browser autoplay rules and clean suspend/resume on mute/unmute.
 
-const NOTES_HZ = [220.0, 261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66]; // A minor pentatonic
+// Lush cosmic voicings (Hz): Asus2 -> Fmaj7#11 -> Dm9 -> Em7
+const SPACE_CHORDS: number[][] = [
+  [110.0, 164.81, 246.94, 329.63], // A2, E3, B3, E4
+  [87.31, 130.81, 220.0, 329.63],  // F2, C3, A3, E4
+  [73.42, 146.83, 220.0, 261.63],  // D2, D3, A3, C4
+  [82.41, 164.81, 246.94, 293.66], // E2, E3, B3, D4
+];
+
+const SHIMMER_NOTES = [659.25, 880.0, 987.77, 1318.51];
 
 class AmbientTerminalSynth {
   private ctx: AudioContext | null = null;
@@ -22,59 +30,98 @@ class AmbientTerminalSynth {
           .webkitAudioContext;
       if (!Ctx) return null;
       this.ctx = new Ctx();
+
+      // Warm low-pass filter for cosmic pad
       this.filter = this.ctx.createBiquadFilter();
       this.filter.type = 'lowpass';
-      this.filter.frequency.value = 680;
-      this.filter.Q.value = 1.2;
+      this.filter.frequency.value = 540;
+      this.filter.Q.value = 0.8;
+
+      // Spacious feedback delay for orbital depth
+      const delay = this.ctx.createDelay(1.0);
+      delay.delayTime.value = 0.42;
+      const feedback = this.ctx.createGain();
+      feedback.gain.value = 0.36;
+      const delayFilter = this.ctx.createBiquadFilter();
+      delayFilter.type = 'lowpass';
+      delayFilter.frequency.value = 900;
+
+      delay.connect(delayFilter);
+      delayFilter.connect(feedback);
+      feedback.connect(delay);
 
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.04;
+      this.masterGain.gain.value = 0.055;
 
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = 64;
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
       this.filter.connect(this.masterGain);
+      this.filter.connect(delay);
+      delayFilter.connect(this.masterGain);
       this.masterGain.connect(this.analyser);
       this.analyser.connect(this.ctx.destination);
     }
     return this.ctx;
   }
 
-  private playStep() {
+  private playPadChord() {
     if (!this.ctx || !this.filter || this.ctx.state !== 'running') return;
     const now = this.ctx.currentTime;
-    const freq = NOTES_HZ[this.step % NOTES_HZ.length];
+    const chord = SPACE_CHORDS[this.step % SPACE_CHORDS.length];
     this.step += 1;
 
-    const osc = this.ctx.createOscillator();
-    const env = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
+    // Slow filter breathing
+    this.filter.frequency.cancelScheduledValues(now);
+    this.filter.frequency.setValueAtTime(380, now);
+    this.filter.frequency.linearRampToValueAtTime(760, now + 2.0);
+    this.filter.frequency.linearRampToValueAtTime(400, now + 4.2);
 
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.55, now + 0.08);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+    // Detuned dual-oscillator pad voices per chord tone
+    chord.forEach((freq, idx) => {
+      if (!this.ctx || !this.filter) return;
+      const oscA = this.ctx.createOscillator();
+      const oscB = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
 
-    osc.connect(env);
-    env.connect(this.filter);
-    osc.start(now);
-    osc.stop(now + 1.2);
+      oscA.type = idx === 0 ? 'sine' : 'triangle';
+      oscB.type = 'sine';
+      oscA.frequency.setValueAtTime(freq, now);
+      oscB.frequency.setValueAtTime(freq * 1.003, now); // gentle +5 cent shimmer
 
-    if ((this.step - 1) % 4 === 0) {
-      const bass = this.ctx.createOscillator();
-      const bassEnv = this.ctx.createGain();
-      bass.type = 'sine';
-      bass.frequency.setValueAtTime(110.0, now);
+      const peak = idx === 0 ? 0.42 : 0.2;
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(peak, now + 1.4);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
 
-      bassEnv.gain.setValueAtTime(0.0001, now);
-      bassEnv.gain.linearRampToValueAtTime(0.45, now + 0.12);
-      bassEnv.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      oscA.connect(env);
+      oscB.connect(env);
+      env.connect(this.filter);
 
-      bass.connect(bassEnv);
-      bassEnv.connect(this.filter);
-      bass.start(now);
-      bass.stop(now + 2.25);
+      oscA.start(now);
+      oscB.start(now);
+      oscA.stop(now + 4.5);
+      oscB.stop(now + 4.5);
+    });
+
+    // Distant orbital bell harmonic every other chord
+    if (this.step % 2 === 1) {
+      const shimmerFreq =
+        SHIMMER_NOTES[(this.step >> 1) % SHIMMER_NOTES.length];
+      const bell = this.ctx.createOscillator();
+      const bellEnv = this.ctx.createGain();
+      bell.type = 'sine';
+      bell.frequency.setValueAtTime(shimmerFreq, now + 0.6);
+
+      bellEnv.gain.setValueAtTime(0.0001, now + 0.6);
+      bellEnv.gain.linearRampToValueAtTime(0.09, now + 0.9);
+      bellEnv.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+      bell.connect(bellEnv);
+      bellEnv.connect(this.filter);
+      bell.start(now + 0.6);
+      bell.stop(now + 3.5);
     }
   }
 
@@ -96,10 +143,10 @@ class AmbientTerminalSynth {
 
     if (!this.running) {
       this.running = true;
-      this.playStep();
+      this.playPadChord();
       this.intervalId = window.setInterval(() => {
-        this.playStep();
-      }, 650);
+        this.playPadChord();
+      }, 3600);
     }
 
     return 'playing';
