@@ -55,26 +55,54 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 uv = gl_FragCoord.xy / u_resolution.xy;
     float aspect = u_resolution.x / max(u_resolution.y, 1.0);
-    vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
 
-    float t = u_time * 0.14;
-    float n1 = noise(p + vec2(t, -t * 0.6));
-    float n2 = noise(p * 1.9 - vec2(t * 0.7, t * 0.5));
-    float field = n1 * 0.6 + n2 * 0.4;
+    // Subtle parallax center for the black hole (upper-center-right)
+    vec2 center = vec2(0.58, 0.62) + (u_mouse - 0.5) * 0.04;
+    vec2 p = vec2((uv.x - center.x) * aspect, uv.y - center.y);
 
-    // Subtle pointer ripple & audio-reactive energy
-    float dist = distance(uv, u_mouse);
-    float mouseGlow = smoothstep(0.42, 0.0, dist) * 0.14;
-    float lum = clamp(field * 0.48 + mouseGlow + u_audio * 0.14 - 0.12, 0.0, 1.0);
+    float r = length(p);
+    float angle = atan(p.y, p.x);
 
-    // Quantize to coarse 3px retro cells before 4x4 Bayer threshold
+    // Tilted accretion disk coordinates
+    float tilt = -0.32;
+    mat2 rot = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt));
+    vec2 dp = rot * p;
+    dp.y *= 3.1; // foreshortened disk ellipse
+    float diskR = length(dp);
+
+    float t = u_time * 0.25;
+    float swirl = noise(vec2(diskR * 9.0 - t * 1.4, angle * 3.0 + t * 0.8));
+    float outerSwirl = noise(vec2(r * 6.0 - t * 0.6, angle * 2.0 - t * 0.4));
+
+    // Photon ring around event horizon
+    float horizon = 0.145;
+    float ring = exp(-pow((r - horizon) * 26.0, 2.0)) * 0.95;
+
+    // Accretion disk glow
+    float diskBand = exp(-pow((diskR - 0.25) * 7.5, 2.0)) * (0.55 + 0.45 * swirl);
+    // Gravitational lensing halo above/below horizon
+    float halo = exp(-pow((r - 0.21) * 9.0, 2.0)) * (0.35 + 0.3 * outerSwirl);
+
+    // Event horizon core mask (pure dark void inside)
+    float voidMask = smoothstep(horizon - 0.018, horizon + 0.012, r);
+
+    float rawGlow = (ring + diskBand + halo + u_audio * 0.15) * voidMask;
+    float lum = clamp(rawGlow * 0.72, 0.0, 1.0);
+
+    // 3px retro Bayer 4x4 dither quantization
     vec2 ditherCoord = floor(gl_FragCoord.xy / 3.0);
     float threshold = bayer4x4(ditherCoord);
-    float bit = step(threshold, lum);
 
-    vec3 bg = vec3(0.035, 0.035, 0.043);
-    vec3 fg = vec3(0.957, 0.957, 0.961);
-    vec3 color = mix(bg, fg, bit * 0.085);
+    // Multi-level warm dither: ember copper -> warm peach highlight
+    float midBit = step(threshold, lum);
+    float hiBit = step(threshold, max(0.0, lum - 0.36) * 1.5);
+
+    vec3 bg = vec3(0.043, 0.039, 0.035);       // #0B0A09 warm obsidian
+    vec3 ember = vec3(0.42, 0.19, 0.08);       // subtle warm copper glow
+    vec3 highlight = vec3(0.88, 0.52, 0.26);   // warm accretion highlight
+
+    vec3 color = mix(bg, ember, midBit * 0.38);
+    color = mix(color, highlight, hiBit * 0.34);
 
     gl_FragColor = vec4(color, 1.0);
   }

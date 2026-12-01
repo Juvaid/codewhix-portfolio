@@ -520,7 +520,7 @@ export function App() {
               {heroTitle}
             </h1>
             <p className="gsap-hero-item mt-3 font-mono text-sm font-bold text-ink sm:text-base">
-              &gt; {PORTFOLIO_PROFILE.role}
+              <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
             </p>
 
             <p className="gsap-hero-item mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
@@ -783,7 +783,7 @@ export function App() {
               aria-hidden="true"
             />
             <span
-              className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-ink/85"
+              className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-accent/80"
               aria-hidden="true"
             />
             <div className="space-y-8">
@@ -796,8 +796,10 @@ export function App() {
                   >
                     {/* Timeline Node */}
                     <span
-                      className={`absolute -left-[35px] top-6 z-10 flex h-4 w-4 items-center justify-center border-2 border-ink sm:-left-[43px] ${
-                        idx === 0 ? 'bg-ink' : 'bg-paper'
+                      className={`absolute -left-[35px] top-6 z-10 flex h-4 w-4 items-center justify-center border-2 sm:-left-[43px] ${
+                        idx === 0
+                          ? 'border-accent bg-accent'
+                          : 'border-ink bg-paper'
                       }`}
                       aria-hidden="true"
                     />

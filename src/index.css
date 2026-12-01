@@ -5,13 +5,13 @@
   --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #09090B;
-  --color-card: #111114;
-  --color-muted-paper: #18181C;
-  --color-ink: #F4F4F5;
-  --color-ink-soft: #9CA3AF;
-  --color-line: #3F3F46;
-  --color-accent: #F4F4F5;
+  --color-paper: #0B0A09;
+  --color-card: #141210;
+  --color-muted-paper: #1D1A17;
+  --color-ink: #F3EDE2;
+  --color-ink-soft: #A89F91;
+  --color-line: #3B342D;
+  --color-accent: #E07A38;
 }
 
 :root {
@@ -32,10 +32,6 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--color-paper);
-    background-image:
-      linear-gradient(to right, rgba(244, 244, 245, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 244, 245, 0.035) 1px, transparent 1px);
-    background-size: 32px 32px;
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }
@@ -51,11 +47,11 @@
 }
 
 .retro-shadow {
-  box-shadow: 4px 4px 0 0 #27272A;
+  box-shadow: 4px 4px 0 0 #26201B;
 }
 
 .retro-shadow-sm {
-  box-shadow: 3px 3px 0 0 #27272A;
+  box-shadow: 3px 3px 0 0 #26201B;
 }
 
 .retro-transition {
