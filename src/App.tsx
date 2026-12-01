@@ -423,105 +423,59 @@ export function App() {
         </Suspense>
       ) : null}
 
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-          <a
-            href="#top"
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 font-display text-sm font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-          >
-            <span className="font-mono text-sm font-bold text-ink">[cw]</span>
-            <span
-              className="animate-cursor inline-block h-3.5 w-1.5 bg-ink"
-              aria-hidden="true"
-            />
-          </a>
+      {/* Floating Sticky Controls (Audio + Contact) */}
+      <div className="fixed right-4 top-4 z-40 inline-flex items-center gap-1 border-2 border-ink/80 bg-card/90 p-1 retro-shadow-sm backdrop-blur-xs">
+        <button
+          ref={bgmButtonRef}
+          type="button"
+          onClick={handleToggleBgm}
+          aria-pressed={bgmStatus === 'playing'}
+          aria-label={
+            bgmStatus === 'playing'
+              ? 'Mute ambient music'
+              : 'Play ambient music'
+          }
+          title={
+            bgmStatus === 'playing'
+              ? 'Ambient audio: ON'
+              : bgmStatus === 'armed'
+                ? 'Ambient audio: Click to play'
+                : 'Ambient audio: OFF'
+          }
+          className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center border retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+            bgmStatus === 'playing'
+              ? 'border-ink/80 bg-muted-paper text-ink'
+              : 'border-transparent bg-transparent text-ink-soft hover:border-line hover:text-ink'
+          }`}
+        >
+          {bgmStatus === 'playing' ? (
+            <VolumeOnIcon size={17} />
+          ) : (
+            <VolumeOffIcon size={17} />
+          )}
+        </button>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 font-mono text-xs font-medium tracking-wide text-ink-soft md:flex"
-          >
-            <a
-              href="#info"
-              className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              ./info
-            </a>
-            <a
-              href="#links"
-              className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              ./links
-            </a>
-            <a
-              href="#experience"
-              className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              ./timeline
-            </a>
-            <a
-              href="#projects"
-              className="retro-transition transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              ./projects
-            </a>
-          </nav>
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          aria-label="Copy email address"
+          className="inline-flex h-9 cursor-pointer items-center gap-1.5 border border-line bg-muted-paper px-2.5 font-mono text-xs font-bold text-ink retro-transition transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {copiedEmail ? (
+            <>
+              <CheckIcon size={15} />
+              <span className="hidden sm:inline">Copied</span>
+            </>
+          ) : (
+            <>
+              <MailIcon size={15} />
+              <span className="hidden sm:inline">Contact</span>
+            </>
+          )}
+        </button>
+      </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              ref={bgmButtonRef}
-              type="button"
-              onClick={handleToggleBgm}
-              aria-pressed={bgmStatus === 'playing'}
-              aria-label={
-                bgmStatus === 'playing'
-                  ? 'Mute ambient music'
-                  : 'Play ambient music'
-              }
-              title={
-                bgmStatus === 'playing'
-                  ? 'Ambient audio: ON'
-                  : bgmStatus === 'armed'
-                    ? 'Ambient audio: Click to play'
-                    : 'Ambient audio: OFF'
-              }
-              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center border retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                bgmStatus === 'playing'
-                  ? 'border-ink/80 bg-muted-paper text-ink'
-                  : 'border-transparent bg-transparent text-ink-soft hover:border-line hover:text-ink'
-              }`}
-            >
-              {bgmStatus === 'playing' ? (
-                <VolumeOnIcon size={17} />
-              ) : (
-                <VolumeOffIcon size={17} />
-              )}
-            </button>
-
-            <RetroButton
-              onClick={handleCopyEmail}
-              variant="secondary"
-              ariaLabel="Copy email address"
-              className="min-h-[36px] px-2.5 py-1.5 text-xs sm:px-3"
-            >
-              {copiedEmail ? (
-                <>
-                  <CheckIcon size={15} />
-                  <span className="hidden sm:inline">Copied</span>
-                </>
-              ) : (
-                <>
-                  <MailIcon size={15} />
-                  <span className="hidden sm:inline">Contact</span>
-                </>
-              )}
-            </RetroButton>
-          </div>
-        </div>
-      </header>
-
-      <main className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         {/* Hero Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
