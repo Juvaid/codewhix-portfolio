@@ -91,6 +91,7 @@ export function App() {
   const toastTimerRef = useRef<number | null>(null);
   const [isClient, setIsClient] = useState(false);
   const [hideStickyDock, setHideStickyDock] = useState(false);
+  const [showMobileTerminal, setShowMobileTerminal] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
@@ -503,22 +504,22 @@ export function App() {
         </button>
       </div>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:pt-28">
         {/* Hero Section */}
-        <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
+        <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-7">
             <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {PORTFOLIO_PROFILE.handle}
             </h1>
-            <p className="gsap-hero-item mt-2.5 font-mono text-sm font-bold text-ink sm:mt-3 sm:text-base">
+            <p className="gsap-hero-item mt-3.5 font-mono text-sm font-bold text-ink sm:text-base">
               <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
             </p>
 
-            <p className="gsap-hero-item mt-4 max-w-2xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:mt-5 sm:text-base">
+            <p className="gsap-hero-item mt-5 max-w-xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:text-base">
               {PORTFOLIO_PROFILE.bio}
             </p>
 
-            <div className="gsap-hero-item mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
+            <div className="gsap-hero-item mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
               <RetroButton
                 href="#experience"
                 variant="primary"
@@ -538,10 +539,31 @@ export function App() {
                 <ArrowUpRightIcon size={15} />
               </RetroButton>
             </div>
+
+            <div className="mt-4 lg:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMobileTerminal((prev) => !prev);
+                  playRetroCue('toggle', bgmStatus === 'playing');
+                }}
+                aria-expanded={showMobileTerminal}
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 border border-line bg-card/85 px-3 py-1.5 font-mono text-xs font-bold text-ink-soft retro-transition transition-colors hover:border-ink hover:text-ink"
+              >
+                <TerminalIcon size={14} />
+                <span>
+                  {showMobileTerminal ? 'HIDE TERMINAL' : 'OPEN TTY1_SHELL.SH'}
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* Interactive Terminal Shell in Hero */}
-          <div className="gsap-hero-window lg:col-span-5">
+          {/* Interactive Terminal Shell in Hero (hidden on mobile by default) */}
+          <div
+            className={`gsap-hero-window lg:col-span-5 lg:block ${
+              showMobileTerminal ? 'block' : 'hidden'
+            }`}
+          >
             <RetroWindow
               title="TTY1_SHELL.SH"
               tag="INTERACTIVE"
