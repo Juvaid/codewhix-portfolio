@@ -8,6 +8,8 @@ class AmbientTerminalSynth {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private filter: BiquadFilterNode | null = null;
+  private analyser: AnalyserNode | null = null;
+  private freqData: Uint8Array<ArrayBuffer> | null = null;
   private intervalId: number | null = null;
   private step = 0;
   private running = false;
@@ -29,8 +31,13 @@ class AmbientTerminalSynth {
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = 0.04;
 
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 64;
+      this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
       this.filter.connect(this.masterGain);
-      this.masterGain.connect(this.ctx.destination);
+      this.masterGain.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
     }
     return this.ctx;
   }
@@ -41,7 +48,6 @@ class AmbientTerminalSynth {
     const freq = NOTES_HZ[this.step % NOTES_HZ.length];
     this.step += 1;
 
-    // Soft pluck/pad note
     const osc = this.ctx.createOscillator();
     const env = this.ctx.createGain();
     osc.type = 'triangle';
@@ -56,7 +62,6 @@ class AmbientTerminalSynth {
     osc.start(now);
     osc.stop(now + 1.2);
 
-    // Subtle bass root every 4 steps
     if ((this.step - 1) % 4 === 0) {
       const bass = this.ctx.createOscillator();
       const bassEnv = this.ctx.createGain();
@@ -103,6 +108,19 @@ class AmbientTerminalSynth {
       window.clearInterval(this.intervalId);
       this.intervalId = null;
     }
+  }
+
+  getEnergy(): number {
+    if (!this.running || !this.analyser || !this.freqData || this.ctx?.state !== 'running') {
+      return 0;
+    }
+    this.analyser.getByteFrequencyData(this.freqData);
+    let sum = 0;
+    const count = Math.min(12, this.freqData.length);
+    for (let i = 0; i < count; i += 1) {
+      sum += this.freqData[i];
+    }
+    return Math.min(1, sum / (count * 180));
   }
 
   isRunning(): boolean {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { DitherCanvas } from './components/DitherCanvas';
 import {
   ArrowUpRightIcon,
   BriefcaseIcon,
@@ -50,6 +51,8 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
   },
 ];
 
+const SCRAMBLE_GLYPHS = '_#x01/\\*+-';
+
 function renderLinkIcon(category: SocialLink['category'], id: string) {
   if (id === 'github') return <GitHubIcon size={18} />;
   if (id === 'linkedin') return <LinkedInIcon size={18} />;
@@ -60,6 +63,7 @@ function renderLinkIcon(category: SocialLink['category'], id: string) {
 
 export function App() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [heroTitle, setHeroTitle] = useState(PORTFOLIO_PROFILE.handle);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
@@ -115,14 +119,42 @@ export function App() {
     };
   }, []);
 
-  // GSAP entrance & scroll-triggered reveals (respects prefers-reduced-motion)
+  // Hero glyph-scramble + GSAP clip-path wipe & on-scroll staggered animations
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
     if (prefersReduced || !rootRef.current) return;
 
+    const target = PORTFOLIO_PROFILE.handle;
+    let frame = 0;
+    const totalFrames = 14;
+    const scrambleTimer = window.setInterval(() => {
+      frame += 1;
+      const resolved = Math.floor((frame / totalFrames) * target.length);
+      const next = target
+        .split('')
+        .map((ch, idx) =>
+          idx < resolved
+            ? ch
+            : SCRAMBLE_GLYPHS[(frame + idx * 3) % SCRAMBLE_GLYPHS.length],
+        )
+        .join('');
+      setHeroTitle(next);
+      if (frame >= totalFrames) {
+        window.clearInterval(scrambleTimer);
+        setHeroTitle(target);
+      }
+    }, 24);
+
     const ctx = gsap.context(() => {
+      gsap.from('.gsap-hero-wipe', {
+        clipPath: 'inset(0 100% 0 0)',
+        duration: 0.42,
+        ease: 'power3.out',
+        clearProps: 'clipPath',
+      });
+
       gsap.from('.gsap-hero-item', {
         y: 16,
         opacity: 0,
@@ -133,8 +165,9 @@ export function App() {
       });
 
       gsap.from('.gsap-hero-window', {
-        y: 20,
+        y: 22,
         opacity: 0,
+        scale: 0.985,
         duration: 0.5,
         delay: 0.12,
         ease: 'power3.out',
@@ -145,10 +178,11 @@ export function App() {
         const items = group.querySelectorAll('.gsap-reveal-item');
         if (items.length === 0) return;
         gsap.from(items, {
-          y: 20,
+          y: 24,
           opacity: 0,
-          duration: 0.45,
-          stagger: 0.07,
+          scale: 0.985,
+          duration: 0.48,
+          stagger: 0.09,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -158,9 +192,26 @@ export function App() {
           },
         });
       });
+
+      gsap.from('.gsap-timeline-spine', {
+        scaleY: 0,
+        transformOrigin: 'top center',
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#experience',
+          start: 'top 82%',
+          once: true,
+        },
+      });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.clearInterval(scrambleTimer);
+      setHeroTitle(target);
+      ctx.revert();
+    };
   }, []);
 
   const showToast = (message: string) => {
@@ -269,9 +320,12 @@ export function App() {
       : WORK_EXPERIENCE.filter((item) => item.track === trackFilter);
 
   return (
-    <div ref={rootRef} id="top" className="min-h-screen text-ink">
+    <div ref={rootRef} id="top" className="relative min-h-screen text-ink">
+      {/* Monochrome 4x4 Bayer Dither WebGL Background */}
+      <DitherCanvas />
+
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b-2 border-ink/80 bg-paper/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b-2 border-ink/80 bg-paper/90 backdrop-blur-xs">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a
             href="#top"
@@ -347,7 +401,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         {/* Hero Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
@@ -361,8 +415,8 @@ export function App() {
               </RetroBadge>
             </div>
 
-            <h1 className="gsap-hero-item font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              {PORTFOLIO_PROFILE.handle}
+            <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              {heroTitle}
             </h1>
             <p className="gsap-hero-item mt-3 font-mono text-sm font-bold text-ink sm:text-base">
               &gt; {PORTFOLIO_PROFILE.role}
@@ -638,7 +692,11 @@ export function App() {
             </div>
           </div>
 
-          <div className="relative ml-3 border-l-2 border-line pl-7 sm:ml-4 sm:pl-9">
+          <div className="relative ml-3 pl-7 sm:ml-4 sm:pl-9">
+            <span
+              className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-line"
+              aria-hidden="true"
+            />
             <div className="space-y-8">
               {filteredExperience.map((item, idx) => {
                 const isExpanded = expandedRoles[item.id] ?? true;
@@ -752,7 +810,7 @@ export function App() {
       ) : null}
 
       {/* Retro Footer */}
-      <footer className="mt-16 border-t-2 border-ink/80 bg-muted-paper">
+      <footer className="relative z-10 mt-16 border-t-2 border-ink/80 bg-muted-paper/95">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
           <div>
             <p className="font-display text-sm font-bold">
