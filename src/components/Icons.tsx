@@ -68,6 +68,31 @@ export function LinkedInIcon({ size = 18, className = '', ...props }: IconProps)
   );
 }
 
+export function DiscordIcon({ size = 18, className = '', ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M9 12h.01" />
+      <path d="M15 12h.01" />
+      <path d="M8.5 7.5c2.2-.8 4.8-.8 7 0" />
+      <path d="M7 16.5c3.2 1.2 6.8 1.2 10 0" />
+      <path d="M18.5 6.5c1.5 2.5 2 5.5 1.5 9.5-1.4 1.2-2.9 1.9-4.5 2.2l-.9-1.5" />
+      <path d="M5.5 6.5c-1.5 2.5-2 5.5-1.5 9.5 1.4 1.2 2.9 1.9 4.5 2.2l.9-1.5" />
+    </svg>
+  );
+}
+
 export function MailIcon({ size = 18, className = '', ...props }: IconProps) {
   return (
     <svg

@@ -7,6 +7,7 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
   CodeIcon,
+  DiscordIcon,
   GitBranchIcon,
   GitHubIcon,
   GlobeIcon,
@@ -76,6 +77,7 @@ function writeBgmPref(pref: 'on' | 'off'): void {
 }
 
 function renderLinkIcon(category: SocialLink['category'], id: string) {
+  if (id === 'discord') return <DiscordIcon size={18} />;
   if (id === 'github') return <GitHubIcon size={18} />;
   if (id === 'linkedin') return <LinkedInIcon size={18} />;
   if (category === 'contact') return <MailIcon size={18} />;
@@ -724,6 +726,45 @@ export function App() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {QUICK_LINKS.map((link) => {
               const isMail = link.url.startsWith('mailto:');
+              const isDiscord = link.id === 'discord';
+              if (isDiscord) {
+                return (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(link.handle);
+                        playRetroCue('confirm', bgmStatus === 'playing');
+                        showToast(`Copied Discord: ${link.handle}`);
+                      } catch {
+                        window.open(link.url, '_blank', 'noreferrer');
+                      }
+                    }}
+                    className="gsap-reveal-item group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                  >
+                    <RetroCard interactive className="p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="inline-flex h-9 w-9 items-center justify-center border-2 border-ink/80 bg-muted-paper text-ink retro-transition transition-colors group-hover:bg-ink group-hover:text-paper">
+                          {renderLinkIcon(link.category, link.id)}
+                        </span>
+                        <span className="font-mono text-[10px] font-bold text-ink-soft group-hover:text-ink">
+                          COPY
+                        </span>
+                      </div>
+                      <p className="mt-3.5 font-display text-sm font-bold tracking-tight">
+                        {link.label}
+                      </p>
+                      <p className="mt-1 truncate font-mono text-xs text-ink-soft">
+                        {link.handle}
+                      </p>
+                      <p className="mt-2 font-mono text-[11px] text-ink-soft/75">
+                        {link.mountPath}
+                      </p>
+                    </RetroCard>
+                  </button>
+                );
+              }
               return (
                 <a
                   key={link.id}

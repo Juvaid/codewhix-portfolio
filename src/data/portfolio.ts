@@ -52,12 +52,12 @@ export const PORTFOLIO_PROFILE = {
 
 export const QUICK_LINKS: SocialLink[] = [
   {
-    id: 'sec-scan',
-    label: 'sec//scan',
-    handle: 'sec-scan-iota.vercel.app',
-    mountPath: '/usr/bin/sec-scan',
-    url: 'https://sec-scan-iota.vercel.app/',
-    category: 'project',
+    id: 'discord',
+    label: 'Discord',
+    handle: 'code_whix',
+    mountPath: '/dev/discord',
+    url: 'https://discord.com',
+    category: 'social',
   },
   {
     id: 'github',
