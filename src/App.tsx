@@ -58,7 +58,6 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
   },
 ];
 
-const SCRAMBLE_GLYPHS = '_#x01/\\*+-';
 const BGM_PREF_KEY = 'code_whix_bgm_pref';
 
 function readBgmPref(): 'on' | 'off' {
@@ -91,7 +90,6 @@ export function App() {
   const bgmButtonRef = useRef<HTMLButtonElement>(null);
   const toastTimerRef = useRef<number | null>(null);
   const [isClient, setIsClient] = useState(false);
-  const [heroTitle, setHeroTitle] = useState(PORTFOLIO_PROFILE.handle);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
@@ -182,39 +180,18 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [toastMessage]);
 
-  // Hero glyph-scramble + GSAP clip-path wipe & on-scroll staggered animations
+  // GSAP clip-path wipe & on-scroll staggered animations (zero JS re-renders)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
     if (prefersReduced || !rootRef.current) return;
 
-    const target = PORTFOLIO_PROFILE.handle;
-    let frame = 0;
-    const totalFrames = 14;
-    const scrambleTimer = window.setInterval(() => {
-      frame += 1;
-      const resolved = Math.floor((frame / totalFrames) * target.length);
-      const next = target
-        .split('')
-        .map((ch, idx) =>
-          idx < resolved
-            ? ch
-            : SCRAMBLE_GLYPHS[(frame + idx * 3) % SCRAMBLE_GLYPHS.length],
-        )
-        .join('');
-      setHeroTitle(next);
-      if (frame >= totalFrames) {
-        window.clearInterval(scrambleTimer);
-        setHeroTitle(target);
-      }
-    }, 24);
-
     const ctx = gsap.context(() => {
       gsap.from('.gsap-hero-wipe', {
         clipPath: 'inset(0 100% 0 0)',
-        duration: 0.42,
-        ease: 'power3.out',
+        duration: 0.36,
+        ease: 'power2.out',
         clearProps: 'clipPath',
       });
 
@@ -302,8 +279,6 @@ export function App() {
     }, rootRef);
 
     return () => {
-      window.clearInterval(scrambleTimer);
-      setHeroTitle(target);
       ctx.revert();
     };
   }, []);
@@ -551,7 +526,7 @@ export function App() {
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              {heroTitle}
+              {PORTFOLIO_PROFILE.handle}
             </h1>
             <p className="gsap-hero-item mt-3 font-mono text-sm font-bold text-ink sm:text-base">
               <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
