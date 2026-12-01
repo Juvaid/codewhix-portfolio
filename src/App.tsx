@@ -415,7 +415,12 @@ export function App() {
       : WORK_EXPERIENCE.filter((item) => item.tracks.includes(trackFilter));
 
   return (
-    <div ref={rootRef} id="top" className="relative min-h-screen text-ink">
+    <div
+      ref={rootRef}
+      id="top"
+      data-designed-by="Juvaid"
+      className="relative min-h-screen text-ink"
+    >
       {/* Black Hole 8x8 Bayer Dither Background (client-only WebGL chunk) */}
       {isClient ? (
         <Suspense fallback={null}>
@@ -423,8 +428,8 @@ export function App() {
         </Suspense>
       ) : null}
 
-      {/* Floating Sticky Controls (Audio + Contact) */}
-      <div className="fixed right-4 top-4 z-40 inline-flex items-center gap-1 border-2 border-ink/80 bg-card/90 p-1 retro-shadow-sm backdrop-blur-xs">
+      {/* Floating Sticky Controls (Thumb-reachable bottom-right on mobile, top-right on desktop) */}
+      <div className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1 border-2 border-ink/80 bg-card/90 p-1 retro-shadow-sm backdrop-blur-xs sm:bottom-auto sm:top-4">
         <button
           ref={bgmButtonRef}
           type="button"
@@ -475,23 +480,27 @@ export function App() {
         </button>
       </div>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
         {/* Hero Section */}
-        <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <h1 className="gsap-hero-wipe font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {PORTFOLIO_PROFILE.handle}
             </h1>
-            <p className="gsap-hero-item mt-3 font-mono text-sm font-bold text-ink sm:text-base">
+            <p className="gsap-hero-item mt-2.5 font-mono text-sm font-bold text-ink sm:mt-3 sm:text-base">
               <span className="text-accent">&gt;</span> {PORTFOLIO_PROFILE.role}
             </p>
 
-            <p className="gsap-hero-item mt-5 max-w-2xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:text-base">
+            <p className="gsap-hero-item mt-4 max-w-2xl text-sm leading-relaxed text-ink/90 drop-shadow-[0_1px_3px_rgba(11,10,9,0.95)] sm:mt-5 sm:text-base">
               {PORTFOLIO_PROFILE.bio}
             </p>
 
-            <div className="gsap-hero-item mt-7 flex flex-wrap items-center gap-3.5">
-              <RetroButton href="#experience" variant="primary">
+            <div className="gsap-hero-item mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
+              <RetroButton
+                href="#experience"
+                variant="primary"
+                className="min-h-[44px] flex-1 sm:flex-none"
+              >
                 <GitBranchIcon size={16} />
                 <span>git log --exp</span>
               </RetroButton>
@@ -499,6 +508,7 @@ export function App() {
                 href={QUICK_LINKS[1].url}
                 variant="secondary"
                 external
+                className="min-h-[44px] flex-1 sm:flex-none"
               >
                 <GitHubIcon size={16} />
                 <span>GitHub</span>
@@ -595,7 +605,7 @@ export function App() {
         </section>
 
         {/* Info Cards Section */}
-        <section id="info" className="gsap-reveal-group mt-16 scroll-mt-24 sm:mt-20">
+        <section id="info" className="gsap-reveal-group mt-12 scroll-mt-16 sm:mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs text-ink-soft">~/info-cards</p>
@@ -606,7 +616,7 @@ export function App() {
             <RetroBadge>3 MODULES</RetroBadge>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {INFO_CARDS.map((card, idx) => (
               <div key={card.id} className="gsap-reveal-item">
                 <RetroWindow
@@ -642,7 +652,7 @@ export function App() {
         </section>
 
         {/* Quick Links Directory */}
-        <section id="links" className="gsap-reveal-group mt-14 scroll-mt-24">
+        <section id="links" className="gsap-reveal-group mt-12 scroll-mt-16 sm:mt-14">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs text-ink-soft">~/links</p>
@@ -655,7 +665,7 @@ export function App() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {QUICK_LINKS.map((link) => {
               const isMail = link.url.startsWith('mailto:');
               const isDiscord = link.id === 'discord';
@@ -732,8 +742,8 @@ export function App() {
         </section>
 
         {/* Work Experience Timeline */}
-        <section id="experience" className="mt-16 scroll-mt-24 sm:mt-20">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <section id="experience" className="mt-12 scroll-mt-16 sm:mt-20">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
             <div>
               <p className="font-mono text-xs text-ink-soft">~/work-log</p>
               <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -750,7 +760,7 @@ export function App() {
             <div
               role="group"
               aria-label="Filter experience by track"
-              className="inline-flex border-2 border-ink/80 bg-card retro-shadow-sm"
+              className="inline-flex flex-wrap border-2 border-ink/80 bg-card retro-shadow-sm"
             >
               {(
                 [
@@ -767,7 +777,7 @@ export function App() {
                     type="button"
                     onClick={() => handleFilterChange(tab.id)}
                     aria-pressed={active}
-                    className={`min-h-[40px] cursor-pointer border-r-2 border-ink/80 px-3.5 py-1.5 font-mono text-xs font-bold last:border-r-0 retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink ${
+                    className={`min-h-[40px] cursor-pointer border-r border-ink/80 px-2.5 py-1.5 font-mono text-[11px] font-bold last:border-r-0 sm:border-r-2 sm:px-3.5 sm:text-xs retro-transition transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink ${
                       active
                         ? 'bg-ink text-paper'
                         : 'bg-card text-ink-soft hover:bg-muted-paper hover:text-ink'
@@ -958,7 +968,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-toast-enter fixed bottom-5 right-5 z-50 flex items-center gap-3 border-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold text-paper retro-shadow"
+          className="animate-toast-enter fixed bottom-18 right-4 z-50 flex items-center gap-3 border-2 border-ink bg-ink px-4 py-2.5 font-mono text-xs font-bold text-paper retro-shadow sm:bottom-5 sm:right-5"
         >
           <CheckIcon size={15} />
           <span>{toastMessage}</span>
