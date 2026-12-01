@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DitherCanvas } from './components/DitherCanvas';
+import { SpaceFooter } from './components/SpaceFooter';
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -985,23 +986,11 @@ export function App() {
         </div>
       ) : null}
 
-      {/* Retro Footer */}
-      <footer className="relative z-10 mt-16 border-t-2 border-ink/80 bg-muted-paper/95">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <p className="font-display text-sm font-bold">
-              {PORTFOLIO_PROFILE.handle} ({PORTFOLIO_PROFILE.tty})
-            </p>
-          </div>
-          <RetroButton
-            href="#top"
-            variant="secondary"
-            className="px-3 py-1.5 text-xs"
-          >
-            cd ~
-          </RetroButton>
-        </div>
-      </footer>
+      {/* Interactive Space Shader Footer */}
+      <SpaceFooter
+        soundEnabled={bgmStatus === 'playing'}
+        onCopyEmail={handleCopyEmail}
+      />
     </div>
   );
 }
