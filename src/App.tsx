@@ -1005,6 +1005,18 @@ export function App() {
         soundEnabled={bgmStatus === 'playing'}
         onCopyEmail={handleCopyEmail}
       />
+
+      {/* Subtle Viewport Edge Lens & Chromatic Aberration Rim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-40"
+        style={{
+          boxShadow:
+            'inset 2px 0 14px rgba(235, 94, 52, 0.08), inset -2px 0 14px rgba(96, 175, 235, 0.07), inset 0 0 48px rgba(11, 10, 9, 0.55)',
+          background:
+            'radial-gradient(ellipse at 50% 50%, transparent 68%, rgba(11, 10, 9, 0.32) 100%)',
+        }}
+      />
     </div>
   );
 }

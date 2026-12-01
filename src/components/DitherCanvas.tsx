@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ImageDithering } from '@paper-design/shaders-react';
+import { ImageDithering, LensDistortion } from '@paper-design/shaders-react';
 
 export function DitherCanvas() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -68,6 +68,27 @@ export function DitherCanvas() {
           colorSteps={5}
           fit="cover"
           style={{ width: '100%', height: '100%', opacity: 0.52 }}
+        />
+
+        {/* Subtle edge chromatic aberration & slight fisheye bulge */}
+        <LensDistortion
+          image="/blackhole.jpg"
+          spread={0.14}
+          perspective={1}
+          dispersion={1}
+          dispersionShift={1}
+          focusCenter={0.82}
+          lensBulge={0.22}
+          count={6}
+          fit="cover"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            opacity: 0.24,
+            mixBlendMode: 'screen',
+          }}
         />
       </div>
 
