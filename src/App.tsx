@@ -28,6 +28,7 @@ import {
   PORTFOLIO_PROFILE,
   QUICK_LINKS,
   WORK_EXPERIENCE,
+  type ExperienceTrack,
   type SocialLink,
 } from './data/portfolio';
 import { ambientSynth } from './utils/music';
@@ -35,7 +36,7 @@ import { playRetroCue } from './utils/sound';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type TrackFilter = 'all' | 'engineering' | 'design';
+type TrackFilter = 'all' | ExperienceTrack;
 type BgmStatus = 'off' | 'armed' | 'playing';
 
 interface TerminalEntry {
@@ -49,8 +50,8 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
     id: 1,
     cmd: 'whoami',
     lines: [
-      'code_whix :: Developer & Interface Engineer',
-      'focus: React 19, TypeScript, monochrome & terminal UI',
+      'code_whix :: Systems Engineer, Full-Stack Dev & Security Student',
+      'focus: Cloud Infrastructure, Game Servers, Web Apps & Cybersecurity',
     ],
   },
 ];
@@ -78,7 +79,7 @@ function renderLinkIcon(category: SocialLink['category'], id: string) {
   if (id === 'github') return <GitHubIcon size={18} />;
   if (id === 'linkedin') return <LinkedInIcon size={18} />;
   if (category === 'contact') return <MailIcon size={18} />;
-  if (category === 'writing') return <TerminalIcon size={18} />;
+  if (category === 'project') return <TerminalIcon size={18} />;
   return <GlobeIcon size={18} />;
 }
 
@@ -97,6 +98,8 @@ export function App() {
     'exp-1': true,
     'exp-2': true,
     'exp-3': true,
+    'exp-4': true,
+    'exp-5': true,
   });
   const [terminalInput, setTerminalInput] = useState('');
   const [terminalLog, setTerminalLog] = useState<TerminalEntry[]>(
@@ -363,22 +366,32 @@ export function App() {
     let lines: string[];
     if (cmd === 'help') {
       lines = [
-        'cmds: whoami | ls links/ | cat stack.json | git log --exp | music on/off | clear',
+        'cmds: whoami | cat stack.json | ls projects/ | ls links/ | git log --exp | music on/off | clear',
       ];
     } else if (cmd === 'whoami') {
       lines = [
-        `${PORTFOLIO_PROFILE.handle} :: ${PORTFOLIO_PROFILE.role}`,
-        PORTFOLIO_PROFILE.availability,
+        'code_whix :: Systems Engineer, Full-Stack Dev & Security Student',
+        'focus: Cloud Infrastructure, Game Servers, Web Apps & Cybersecurity',
       ];
     } else if (cmd === 'ls links/' || cmd === 'links') {
       lines = QUICK_LINKS.map((l) => `${l.mountPath} -> ${l.handle}`);
       document.getElementById('links')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (cmd === 'ls projects/' || cmd === 'projects') {
+      lines = ['sec-scan/ -> https://sec-scan-iota.vercel.app/'];
+      document
+        .getElementById('projects')
+        ?.scrollIntoView({ behavior: 'smooth' });
     } else if (cmd === 'cat stack.json' || cmd === 'stack' || cmd === 'skills') {
-      lines = INFO_CARDS[0].items.map((item) => `  + ${item}`);
+      lines = [
+        'languages: [C, Python, Java, TypeScript, JS, Bash, HTML5]',
+        'frameworks: [React, Next.js, FastAPI, Node.js, Laravel]',
+        'infra_db: [AWS, Docker, MariaDB, Git, GitHub]',
+        'deploy: [Vercel, Render, Railway, Heroku]',
+      ];
       document.getElementById('info')?.scrollIntoView({ behavior: 'smooth' });
     } else if (cmd === 'git log --exp' || cmd === 'exp') {
       lines = WORK_EXPERIENCE.map(
-        (e) => `${e.commitHash} (${e.period}) ${e.role} @ ${e.company}`,
+        (e) => `commit ${e.commitHash} ${e.role} @ ${e.company}`,
       );
       document
         .getElementById('experience')
@@ -414,7 +427,7 @@ export function App() {
   const filteredExperience =
     trackFilter === 'all'
       ? WORK_EXPERIENCE
-      : WORK_EXPERIENCE.filter((item) => item.track === trackFilter);
+      : WORK_EXPERIENCE.filter((item) => item.tracks.includes(trackFilter));
 
   return (
     <div ref={rootRef} id="top" className="relative min-h-screen text-ink">
@@ -549,7 +562,7 @@ export function App() {
                 <span>git log --exp</span>
               </RetroButton>
               <RetroButton
-                href={QUICK_LINKS[0].url}
+                href={QUICK_LINKS[1].url}
                 variant="secondary"
                 external
               >
@@ -626,8 +639,8 @@ export function App() {
                   {(
                     [
                       'whoami',
-                      'ls links/',
                       'cat stack.json',
+                      'ls projects/',
                       'git log --exp',
                       'clear',
                     ] as const
@@ -769,8 +782,9 @@ export function App() {
               {(
                 [
                   { id: 'all', label: 'All' },
-                  { id: 'engineering', label: 'Engineering' },
-                  { id: 'design', label: 'Design' },
+                  { id: 'infrastructure', label: 'Infrastructure' },
+                  { id: 'development', label: 'Development' },
+                  { id: 'security', label: 'Security' },
                 ] as const
               ).map((tab) => {
                 const active = trackFilter === tab.id;
@@ -837,7 +851,7 @@ export function App() {
 
                         <div className="flex items-center gap-2">
                           <span className="border border-line bg-muted-paper px-2 py-1 font-mono text-[11px] font-bold uppercase text-ink-soft">
-                            {item.track}
+                            {item.tracks.join(' / ')}
                           </span>
                           <button
                             type="button"

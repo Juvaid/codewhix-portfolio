@@ -1,10 +1,12 @@
+export type ExperienceTrack = 'infrastructure' | 'development' | 'security';
+
 export interface SocialLink {
   id: string;
   label: string;
   handle: string;
   mountPath: string;
   url: string;
-  category: 'code' | 'social' | 'contact' | 'writing';
+  category: 'code' | 'social' | 'contact' | 'project';
 }
 
 export interface InfoCardItem {
@@ -22,7 +24,7 @@ export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
-  track: 'engineering' | 'design';
+  tracks: ExperienceTrack[];
   summary: string;
   highlights: string[];
   stack: string[];
@@ -42,43 +44,43 @@ export const PORTFOLIO_PROFILE = {
   handle: 'code_whix',
   monogram: 'CW',
   tty: 'code_whix@tty1',
-  role: 'Developer & Interface Engineer',
+  role: 'Systems Architect, Full-Stack Developer & Security Researcher',
   availability: 'STATUS: ONLINE',
-  email: 'hello@codewhix.dev',
-  bio: 'Building fast, tactile web software, terminal-grade interfaces, and resilient design systems. Focused on React, TypeScript, and stripped-back retro computing craft.',
+  email: 'codewhix.dev@gmail.com',
+  bio: 'Building resilient hosting infrastructure, low-latency game servers, and full-stack web software. 6+ years in the hosting industry, currently exploring offensive/defensive cybersecurity and shipping security tooling.',
 };
 
 export const QUICK_LINKS: SocialLink[] = [
   {
+    id: 'sec-scan',
+    label: 'sec//scan',
+    handle: 'sec-scan-iota.vercel.app',
+    mountPath: '/usr/bin/sec-scan',
+    url: 'https://sec-scan-iota.vercel.app/',
+    category: 'project',
+  },
+  {
     id: 'github',
     label: 'GitHub',
-    handle: '@code_whix',
+    handle: '@codewhixdev-bit',
     mountPath: '/dev/github',
-    url: 'https://github.com',
+    url: 'https://github.com/codewhixdev-bit',
     category: 'code',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/code_whix',
+    handle: 'in/sai-akshith',
     mountPath: '/dev/linkedin',
-    url: 'https://linkedin.com',
+    url: 'https://www.linkedin.com/in/sai-akshith-b47a6643b',
     category: 'social',
-  },
-  {
-    id: 'notes',
-    label: 'Field Notes',
-    handle: 'notes.codewhix.dev',
-    mountPath: '/var/notes',
-    url: 'https://example.com',
-    category: 'writing',
   },
   {
     id: 'email',
     label: 'Direct Email',
-    handle: 'hello@codewhix.dev',
+    handle: 'codewhix.dev@gmail.com',
     mountPath: '/bin/mail',
-    url: 'mailto:hello@codewhix.dev',
+    url: 'mailto:codewhix.dev@gmail.com',
     category: 'contact',
   },
 ];
@@ -87,42 +89,41 @@ export const INFO_CARDS: InfoCardItem[] = [
   {
     id: 'stack',
     windowTitle: 'STACK.JSON',
-    heading: 'Frontend & Systems',
+    heading: 'Core Stack & Infrastructure',
     summary:
-      'Production tools for shipping crisp interfaces and reliable web apps.',
+      'Production tools for full-stack apps, backend APIs, and containerized deployments.',
     items: [
-      'TypeScript & React 19',
-      'Tailwind CSS v4 & CSS Grid',
-      'Next.js & Vite',
-      'Node.js & PostgreSQL',
+      'Frontend: React, Next.js, HTML5, TypeScript',
+      'Backend & Scripting: Python, FastAPI, Node.js, Laravel, Java, C, Bash',
+      'Cloud & DevOps: AWS, Docker, MariaDB, Git, GitHub',
+      'Deployment: Vercel, Render, Railway, Heroku',
     ],
     badge: '0x01',
   },
   {
-    id: 'craft',
-    windowTitle: 'CRAFT.MD',
-    heading: 'Design Engineering',
+    id: 'domain',
+    windowTitle: 'DOMAIN.MD',
+    heading: 'Infrastructure & Systems',
     summary:
-      'Bridging visual direction and component code without handoff friction.',
+      'Multi-year experience managing high-availability environments and real-time backends.',
     items: [
-      'Monochrome & Terminal UI Systems',
-      'Tokenized Component Libraries',
-      'Keyboard & Screen-Reader A11y',
-      'Compositor-Only Motion',
+      'Hosting Industry (6+ Yrs): Server provisioning, Linux administration, uptime optimization',
+      'Game Server Dev (4+ Yrs): Custom server logic, performance tuning, low-latency networking',
+      'Web Engineering (4+ Yrs): End-to-end web architecture, REST APIs, relational databases',
+      'Workflow Automation: Bash scripting & Dockerized service orchestration',
     ],
     badge: '0x02',
   },
   {
-    id: 'exploring',
-    windowTitle: 'LAB.LOG',
-    heading: 'On The Workbench',
+    id: 'sec',
+    windowTitle: 'SEC.LOG',
+    heading: 'Active Research & Builds',
     summary:
-      'Experiments and technical rabbit holes in active rotation.',
+      'Current cybersecurity studies and live security tooling in active development.',
     items: [
-      'Local-first sync engines (CRDTs)',
-      'Zero-dependency CLI utilities',
-      'Web Audio synth feedback',
-      'High-contrast typography systems',
+      'Featured Project: sec//scan web security & vulnerability scanning utility (sec-scan-iota.vercel.app)',
+      'Cybersecurity Studies: Network security, vulnerability assessment, system hardening',
+      'Industry Internship: Cloud & hosting operations at LordCloud (WeebPoll Technologies Pvt. Ltd.)',
     ],
     badge: '0x03',
   },
@@ -131,70 +132,90 @@ export const INFO_CARDS: InfoCardItem[] = [
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     id: 'exp-1',
-    commitHash: 'a4f9c2d',
-    period: '2024 - Present',
-    role: 'Senior Design Engineer',
-    company: 'TapeDeck Labs',
-    track: 'engineering',
+    commitHash: '7f9a1c4',
+    period: 'Present',
+    role: 'Intern',
+    company: 'LordCloud (WeebPoll Technologies Pvt. Ltd., India)',
+    tracks: ['infrastructure'],
     summary:
-      'Leading the web studio interface and shared component system for a browser-based audio workspace.',
+      'Working on cloud hosting infrastructure, server operations, and technical support workflows at an Indian game and VPS hosting provider.',
     highlights: [
-      'Architected a 40+ component Tailwind & Radix UI kit with strict keyboard navigation and sub-16ms interaction feedback.',
-      'Reduced initial bundle size by 34% through route-level code splitting and zero-runtime CSS tokens.',
+      'Managing VPS and game hosting node operations, container provisioning, and Linux system workflows.',
+      'Automating routine diagnostics and support tooling with Bash and Docker.',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind v4', 'Web Audio API'],
+    stack: ['Linux', 'Docker', 'Bash', 'Cloud Hosting'],
   },
   {
     id: 'exp-2',
-    commitHash: '8b21e0f',
-    period: '2022 - 2024',
-    role: 'Frontend Engineer',
-    company: 'Northstar Telemetry',
-    track: 'engineering',
+    commitHash: '5d8e2a9',
+    period: 'Active Project',
+    role: 'Creator & Developer',
+    company: 'sec//scan',
+    tracks: ['security', 'development'],
     summary:
-      'Built real-time observability dashboards, query builders, and incident timelines for infrastructure teams.',
+      'Built and deployed sec//scan (sec-scan-iota.vercel.app), a web-based security scanning tool built alongside ongoing cybersecurity coursework.',
     highlights: [
-      'Shipped a virtualized log-stream viewer capable of rendering 50,000+ rows smoothly at 60fps.',
-      'Unified 3 legacy products onto one accessible design system.',
+      'Designed a full-stack vulnerability and web security scanning interface backed by FastAPI and Python.',
+      'Deployed live on Vercel with source hosted at github.com/codewhixdev-bit/sec-scan.',
     ],
-    stack: ['TypeScript', 'Next.js', 'TanStack Query', 'Playwright'],
+    stack: ['React', 'Next.js', 'FastAPI', 'Python', 'Vercel'],
   },
   {
     id: 'exp-3',
-    commitHash: '3d7c11a',
-    period: '2020 - 2022',
-    role: 'UI Engineer & Designer',
-    company: 'PixelPress Studio',
-    track: 'design',
+    commitHash: '4e2b8d1',
+    period: '6+ Years Experience',
+    role: 'Hosting Industry Specialist',
+    company: 'Cloud & Server Operations',
+    tracks: ['infrastructure'],
     summary:
-      'Designed and built editorial microsites, interactive product launches, and brand portals.',
+      '6+ years of hands-on experience managing web and server hosting environments, containerization, and automated deployments.',
     highlights: [
-      'Delivered 12 custom client sites from wireframes to production deployment.',
-      'Created reusable terminal-editorial layout templates and automated visual regression checks.',
+      'Provisioned and maintained high-availability Linux servers, MariaDB databases, and Docker stacks.',
+      'Streamlined deployment pipelines and uptime monitoring across cloud providers.',
     ],
-    stack: ['React', 'Figma', 'CSS Grid', 'Playwright'],
+    stack: ['AWS', 'Docker', 'MariaDB', 'Bash', 'Git'],
+  },
+  {
+    id: 'exp-4',
+    commitHash: '9c3a0f2',
+    period: '4+ Years Experience',
+    role: 'Game Server Developer',
+    company: 'Multiplayer Infrastructure',
+    tracks: ['infrastructure', 'development'],
+    summary:
+      '4+ years developing, optimizing, and maintaining custom multiplayer game server environments for stability and low latency.',
+    highlights: [
+      'Engineered custom server logic and low-latency networking configurations for live multiplayer worlds.',
+      'Profiled and tuned JVM/native runtime performance under concurrent player loads.',
+    ],
+    stack: ['Java', 'C', 'Python', 'Bash', 'Linux'],
+  },
+  {
+    id: 'exp-5',
+    commitHash: '1a5d7e8',
+    period: '4+ Years Experience',
+    role: 'Full-Stack Web Developer',
+    company: 'Independent & Client Projects',
+    tracks: ['development'],
+    summary:
+      '4+ years building responsive frontends, backend APIs, and database-driven web applications across modern cloud platforms.',
+    highlights: [
+      'Delivered end-to-end web architectures using React, Next.js, Node.js, Laravel, and FastAPI.',
+      'Deployed production workloads across Vercel, Render, Railway, and Heroku.',
+    ],
+    stack: ['React', 'Next.js', 'Node.js', 'Laravel', 'FastAPI', 'MariaDB'],
   },
 ];
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
-    id: 'proj-1',
-    title: 'RetroKit Registry',
+    id: 'proj-sec-scan',
+    title: 'sec//scan',
     year: '2026',
     description:
-      'Copy-paste monochrome and terminal UI primitives built for Tailwind CSS v4 with full keyboard and ARIA support.',
-    stack: ['React', 'Tailwind v4', 'TypeScript'],
-    liveUrl: 'https://retroui.dev',
-    repoUrl: 'https://github.com',
-  },
-  {
-    id: 'proj-2',
-    title: 'ChronoLog CLI',
-    year: '2025',
-    description:
-      'A terminal-first work journal and changelog generator that exports clean Markdown timelines from git commits.',
-    stack: ['Node.js', 'TypeScript', 'SQLite'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com',
+      'Web-based security and vulnerability scanning utility built alongside ongoing cybersecurity coursework.',
+    stack: ['React', 'Next.js', 'FastAPI', 'Python', 'Vercel'],
+    liveUrl: 'https://sec-scan-iota.vercel.app/',
+    repoUrl: 'https://github.com/codewhixdev-bit/sec-scan',
   },
 ];
