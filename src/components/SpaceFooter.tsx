@@ -75,11 +75,11 @@ export function SpaceFooter({ soundEnabled, onCopyEmail }: SpaceFooterProps) {
       {/* Subtle Space Warp Dither Shader Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-30"
+        className="pointer-events-none absolute inset-0 z-0 opacity-50"
       >
         <Dithering
           colorBack="#0B0A09"
-          colorFront="#A85224"
+          colorFront="#E89B54"
           shape="warp"
           type="8x8"
           size={2}
@@ -91,7 +91,7 @@ export function SpaceFooter({ soundEnabled, onCopyEmail }: SpaceFooterProps) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(11,10,9,0.85) 0%, rgba(11,10,9,0.45) 55%, rgba(11,10,9,0.88) 100%)',
+              'linear-gradient(to bottom, rgba(11,10,9,0.62) 0%, rgba(11,10,9,0.28) 55%, rgba(11,10,9,0.72) 100%)',
           }}
         />
       </div>
