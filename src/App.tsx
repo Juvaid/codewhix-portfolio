@@ -234,15 +234,15 @@ export function App() {
         const items = group.querySelectorAll('.gsap-reveal-item');
         if (items.length === 0) return;
         gsap.from(items, {
-          y: 18,
-          opacity: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: 'power3.out',
+          y: 12,
+          opacity: 0.25,
+          duration: 0.28,
+          stagger: 0.04,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 84%',
+            start: 'top 95%',
             once: true,
           },
         });
@@ -251,13 +251,13 @@ export function App() {
       gsap.utils.toArray<HTMLElement>('.gsap-timeline-card').forEach((card) => {
         gsap.from(card, {
           y: 10,
-          opacity: 0,
-          duration: 0.32,
+          opacity: 0.3,
+          duration: 0.28,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: card,
-            start: 'top 90%',
+            start: 'top 95%',
             once: true,
           },
         });
@@ -293,6 +293,11 @@ export function App() {
           },
         },
       );
+      if ('fonts' in document) {
+        void document.fonts.ready.then(() => {
+          ScrollTrigger.refresh();
+        });
+      }
     }, rootRef);
 
     return () => {
@@ -720,7 +725,7 @@ export function App() {
                       <p className="mt-3.5 font-display text-sm font-bold tracking-tight">
                         {link.label}
                       </p>
-                      <p className="mt-1 truncate font-mono text-xs text-ink-soft">
+                      <p className="mt-1 truncate font-mono text-[11px] text-ink-soft sm:text-xs">
                         {link.handle}
                       </p>
                       <p className="mt-2 font-mono text-[11px] text-ink-soft/75">
@@ -751,7 +756,7 @@ export function App() {
                     <p className="mt-3.5 font-display text-sm font-bold tracking-tight">
                       {link.label}
                     </p>
-                    <p className="mt-1 truncate font-mono text-xs text-ink-soft">
+                    <p className="mt-1 truncate font-mono text-[11px] text-ink-soft sm:text-xs">
                       {link.handle}
                     </p>
                     <p className="mt-2 font-mono text-[11px] text-ink-soft/75">
