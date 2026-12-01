@@ -98,6 +98,10 @@ export function App() {
   const [bgmStatus, setBgmStatus] = useState<BgmStatus>('off');
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     setIsClient(true);
   }, []);
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
@@ -215,20 +219,20 @@ export function App() {
       });
 
       gsap.from('.gsap-hero-item', {
-        y: 10,
-        opacity: 0,
-        duration: 0.36,
-        stagger: 0.05,
-        ease: 'power3.out',
+        y: 8,
+        opacity: 0.35,
+        duration: 0.32,
+        stagger: 0.04,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
 
       gsap.from('.gsap-hero-window', {
-        y: 12,
-        opacity: 0,
-        duration: 0.4,
-        delay: 0.08,
-        ease: 'power3.out',
+        y: 10,
+        opacity: 0.35,
+        duration: 0.36,
+        delay: 0.05,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
 

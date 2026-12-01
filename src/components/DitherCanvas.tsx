@@ -1,9 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ImageDithering, LensDistortion } from '@paper-design/shaders-react';
 
 export function DitherCanvas() {
+  const [visible, setVisible] = useState(false);
   const layerRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setVisible(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -50,7 +56,9 @@ export function DitherCanvas() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-500 ease-out ${
+        visible ? 'opacity-100' : 'opacity-0'
+      }`}
     >
       <div
         ref={layerRef}
