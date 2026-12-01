@@ -22,7 +22,6 @@ export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
-  location: string;
   track: 'engineering' | 'design';
   summary: string;
   highlights: string[];
@@ -30,27 +29,20 @@ export interface ExperienceItem {
 }
 
 export const PORTFOLIO_PROFILE = {
-  handle: 'codewhix',
+  handle: 'code_whix',
   monogram: 'CW',
-  tty: 'codewhix@tty1',
-  role: 'Product Engineer & Interface Architect',
-  location: 'Remote / UTC+5:30',
-  availability: 'STATUS: AVAILABLE',
+  tty: 'code_whix@tty1',
+  role: 'Developer & Interface Engineer',
+  availability: 'STATUS: ONLINE',
   email: 'hello@codewhix.dev',
   bio: 'Building fast, tactile web software, terminal-grade interfaces, and resilient design systems. Focused on React, TypeScript, and stripped-back retro computing craft.',
-  terminalSpecs: [
-    { key: 'USER', value: 'codewhix' },
-    { key: 'SHELL', value: 'zsh 5.9 + nvim' },
-    { key: 'STACK', value: 'React 19 / TypeScript / Tailwind' },
-    { key: 'FOCUS', value: 'Design Systems & Web Perf' },
-  ],
 };
 
 export const QUICK_LINKS: SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: '@codewhix',
+    handle: '@code_whix',
     mountPath: '/dev/github',
     url: 'https://github.com',
     category: 'code',
@@ -58,7 +50,7 @@ export const QUICK_LINKS: SocialLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/codewhix',
+    handle: 'in/code_whix',
     mountPath: '/dev/linkedin',
     url: 'https://linkedin.com',
     category: 'social',
@@ -93,7 +85,6 @@ export const INFO_CARDS: InfoCardItem[] = [
       'Tailwind CSS v4 & CSS Grid',
       'Next.js & Vite',
       'Node.js & PostgreSQL',
-      'Playwright & Vitest',
     ],
     badge: '0x01',
   },
@@ -107,7 +98,7 @@ export const INFO_CARDS: InfoCardItem[] = [
       'Monochrome & Terminal UI Systems',
       'Tokenized Component Libraries',
       'Keyboard & Screen-Reader A11y',
-      'Compositor-Only Micro-Interactions',
+      'Compositor-Only Motion',
     ],
     badge: '0x02',
   },
@@ -116,11 +107,11 @@ export const INFO_CARDS: InfoCardItem[] = [
     windowTitle: 'LAB.LOG',
     heading: 'On The Workbench',
     summary:
-      'Weekend experiments and technical rabbit holes in active rotation.',
+      'Experiments and technical rabbit holes in active rotation.',
     items: [
       'Local-first sync engines (CRDTs)',
       'Zero-dependency CLI utilities',
-      'Web Audio tactile feedback cues',
+      'Web Audio synth feedback',
       'High-contrast typography systems',
     ],
     badge: '0x03',
@@ -134,7 +125,6 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     period: '2024 - Present',
     role: 'Senior Design Engineer',
     company: 'TapeDeck Labs',
-    location: 'Remote',
     track: 'engineering',
     summary:
       'Leading the web studio interface and shared component system for a browser-based audio workspace.',
@@ -150,13 +140,12 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     period: '2022 - 2024',
     role: 'Frontend Engineer',
     company: 'Northstar Telemetry',
-    location: 'San Francisco, CA',
     track: 'engineering',
     summary:
       'Built real-time observability dashboards, query builders, and incident timelines for infrastructure teams.',
     highlights: [
       'Shipped a virtualized log-stream viewer capable of rendering 50,000+ rows smoothly at 60fps.',
-      'Collaborated with product design to unify 3 legacy products onto one accessible design system.',
+      'Unified 3 legacy products onto one accessible design system.',
     ],
     stack: ['TypeScript', 'Next.js', 'TanStack Query', 'Playwright'],
   },
@@ -166,12 +155,11 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     period: '2020 - 2022',
     role: 'UI Engineer & Designer',
     company: 'PixelPress Studio',
-    location: 'Seattle, WA',
     track: 'design',
     summary:
-      'Designed and built editorial microsites, interactive product launches, and brand portals for early-stage startups.',
+      'Designed and built editorial microsites, interactive product launches, and brand portals.',
     highlights: [
-      'Delivered 12 custom client sites from wireframes to production deployment on tight launch schedules.',
+      'Delivered 12 custom client sites from wireframes to production deployment.',
       'Created reusable terminal-editorial layout templates and automated visual regression checks.',
     ],
     stack: ['React', 'Figma', 'CSS Grid', 'Playwright'],

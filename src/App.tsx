@@ -44,18 +44,11 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
     id: 1,
     cmd: 'whoami',
     lines: [
-      'codewhix :: Product Engineer & Interface Architect',
+      'code_whix :: Developer & Interface Engineer',
       'focus: React 19, TypeScript, monochrome & terminal UI',
     ],
   },
 ];
-
-function formatUptime(seconds: number): string {
-  const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
-  const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-  const secs = String(seconds % 60).padStart(2, '0');
-  return `${hrs}:${mins}:${secs}`;
-}
 
 function renderLinkIcon(category: SocialLink['category'], id: string) {
   if (id === 'github') return <GitHubIcon size={18} />;
@@ -70,9 +63,7 @@ export function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
-  const [sfxEnabled, setSfxEnabled] = useState(true);
   const [bgmStatus, setBgmStatus] = useState<BgmStatus>('off');
-  const [uptimeSeconds, setUptimeSeconds] = useState(0);
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
     'exp-1': true,
     'exp-2': true,
@@ -82,14 +73,6 @@ export function App() {
   const [terminalLog, setTerminalLog] = useState<TerminalEntry[]>(
     INITIAL_TERMINAL_LOG,
   );
-
-  // Live session uptime counter in top terminal strip
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setUptimeSeconds((s) => s + 1);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   // Attempt ambient terminal music on load; if autoplay is blocked, unlock on first gesture
   useEffect(() => {
@@ -191,7 +174,7 @@ export function App() {
     try {
       await navigator.clipboard.writeText(PORTFOLIO_PROFILE.email);
       setCopiedEmail(true);
-      playRetroCue('confirm', sfxEnabled);
+      playRetroCue('confirm', bgmStatus !== 'off');
       showToast(`Copied ${PORTFOLIO_PROFILE.email}`);
       window.setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -203,30 +186,22 @@ export function App() {
     if (bgmStatus === 'playing') {
       ambientSynth.stop();
       setBgmStatus('off');
-      playRetroCue('toggle', sfxEnabled);
+      playRetroCue('toggle', true);
     } else {
       const state = await ambientSynth.start();
       setBgmStatus(state === 'playing' ? 'playing' : 'armed');
-      playRetroCue('confirm', sfxEnabled);
-    }
-  };
-
-  const handleToggleSfx = () => {
-    const next = !sfxEnabled;
-    setSfxEnabled(next);
-    if (next) {
       playRetroCue('confirm', true);
     }
   };
 
   const handleFilterChange = (next: TrackFilter) => {
     setTrackFilter(next);
-    playRetroCue('toggle', sfxEnabled);
+    playRetroCue('toggle', bgmStatus === 'playing');
   };
 
   const toggleRoleDetails = (id: string) => {
     setExpandedRoles((prev) => ({ ...prev, [id]: !prev[id] }));
-    playRetroCue('toggle', sfxEnabled);
+    playRetroCue('toggle', bgmStatus === 'playing');
   };
 
   const runTerminalCommand = (rawCmd: string) => {
@@ -235,7 +210,7 @@ export function App() {
 
     if (cmd === 'clear') {
       setTerminalLog([]);
-      playRetroCue('toggle', sfxEnabled);
+      playRetroCue('toggle', bgmStatus === 'playing');
       return;
     }
 
@@ -247,7 +222,7 @@ export function App() {
     } else if (cmd === 'whoami') {
       lines = [
         `${PORTFOLIO_PROFILE.handle} :: ${PORTFOLIO_PROFILE.role}`,
-        `location: ${PORTFOLIO_PROFILE.location} | ${PORTFOLIO_PROFILE.availability}`,
+        PORTFOLIO_PROFILE.availability,
       ];
     } else if (cmd === 'ls links/' || cmd === 'links') {
       lines = QUICK_LINKS.map((l) => `${l.mountPath} -> ${l.handle}`);
@@ -279,7 +254,7 @@ export function App() {
       ...prev.slice(-3),
       { id: Date.now(), cmd: rawCmd.trim(), lines },
     ]);
-    playRetroCue('confirm', sfxEnabled);
+    playRetroCue('confirm', bgmStatus === 'playing');
   };
 
   const handleTerminalSubmit = (e: FormEvent) => {
@@ -295,18 +270,6 @@ export function App() {
 
   return (
     <div ref={rootRef} id="top" className="min-h-screen text-ink">
-      {/* Top Terminal Status Strip */}
-      <div className="border-b border-line bg-muted-paper px-4 py-1.5 font-mono text-[11px] text-ink-soft">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <span>
-            {PORTFOLIO_PROFILE.tty} :: UPTIME {formatUptime(uptimeSeconds)}
-          </span>
-          <span className="hidden sm:inline">
-            UTF-8 | MONOCHROME_WORKSTATION | GSAP_ENGINE
-          </span>
-        </div>
-      </div>
-
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 border-b-2 border-ink/80 bg-paper/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -363,20 +326,6 @@ export function App() {
               BGM:{bgmStatus === 'playing' ? 'ON' : bgmStatus === 'armed' ? 'READY' : 'OFF'}
             </button>
 
-            <button
-              type="button"
-              onClick={handleToggleSfx}
-              aria-pressed={sfxEnabled}
-              aria-label="Toggle subtle retro UI sound effects"
-              className={`hidden min-h-[40px] cursor-pointer border-2 px-2.5 py-1.5 font-mono text-[11px] font-bold retro-transition transition-colors sm:inline-flex sm:items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                sfxEnabled
-                  ? 'border-ink bg-muted-paper text-ink'
-                  : 'border-line bg-card text-ink-soft hover:border-ink hover:text-ink'
-              }`}
-            >
-              SFX:{sfxEnabled ? 'ON' : 'OFF'}
-            </button>
-
             <RetroButton
               onClick={handleCopyEmail}
               variant="primary"
@@ -410,7 +359,6 @@ export function App() {
                 />
                 {PORTFOLIO_PROFILE.availability}
               </RetroBadge>
-              <RetroBadge>{PORTFOLIO_PROFILE.location}</RetroBadge>
             </div>
 
             <h1 className="gsap-hero-item font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
@@ -549,9 +497,6 @@ export function App() {
               <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 Info Cards
               </h2>
-              <p className="mt-1.5 text-sm text-ink-soft">
-                Core stack, design engineering focus, and active workbench topics.
-              </p>
             </div>
             <RetroBadge>3 MODULES</RetroBadge>
           </div>
@@ -659,9 +604,6 @@ export function App() {
                   {filteredExperience.length === 1 ? 'COMMIT' : 'COMMITS'}
                 </RetroBadge>
               </div>
-              <p className="mt-1.5 text-sm text-ink-soft">
-                Chronological git-style log of shipped products and engineering roles.
-              </p>
             </div>
 
             <div
@@ -720,7 +662,6 @@ export function App() {
                             <RetroBadge inverted={idx === 0}>
                               {item.period}
                             </RetroBadge>
-                            <RetroBadge>{item.location}</RetroBadge>
                             <span className="font-mono text-xs text-ink-soft">
                               commit {item.commitHash}
                             </span>
@@ -816,9 +757,6 @@ export function App() {
           <div>
             <p className="font-display text-sm font-bold">
               {PORTFOLIO_PROFILE.handle} ({PORTFOLIO_PROFILE.tty})
-            </p>
-            <p className="mt-1 font-mono text-xs text-ink-soft">
-              Monochrome terminal portfolio with GSAP motion &amp; Web Audio synth.
             </p>
           </div>
           <RetroButton
