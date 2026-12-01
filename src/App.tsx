@@ -242,14 +242,14 @@ export function App() {
 
       gsap.utils.toArray<HTMLElement>('.gsap-timeline-card').forEach((card) => {
         gsap.from(card, {
-          y: 18,
+          y: 10,
           opacity: 0,
-          duration: 0.4,
-          ease: 'power3.out',
+          duration: 0.32,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: card,
-            start: 'top 86%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -264,9 +264,9 @@ export function App() {
           ease: 'none',
           scrollTrigger: {
             trigger: '.gsap-timeline-track',
-            start: 'top 72%',
-            end: 'bottom 68%',
-            scrub: 0.35,
+            start: 'top 78%',
+            end: 'bottom 70%',
+            scrub: 0.15,
           },
         },
       );
@@ -779,7 +779,11 @@ export function App() {
 
           <div className="gsap-timeline-track relative ml-3 pl-7 sm:ml-4 sm:pl-9">
             <span
-              className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-line"
+              className="absolute bottom-0 left-0 top-0 w-0.5 bg-line/40"
+              aria-hidden="true"
+            />
+            <span
+              className="gsap-timeline-spine absolute bottom-0 left-0 top-0 w-0.5 bg-ink/85"
               aria-hidden="true"
             />
             <div className="space-y-8">
@@ -792,7 +796,7 @@ export function App() {
                   >
                     {/* Timeline Node */}
                     <span
-                      className={`absolute -left-[37px] top-6 flex h-4 w-4 items-center justify-center border-2 border-ink sm:-left-[45px] ${
+                      className={`absolute -left-[35px] top-6 z-10 flex h-4 w-4 items-center justify-center border-2 border-ink sm:-left-[43px] ${
                         idx === 0 ? 'bg-ink' : 'bg-paper'
                       }`}
                       aria-hidden="true"
