@@ -44,7 +44,7 @@ export const PORTFOLIO_PROFILE = {
   handle: 'code_whix',
   monogram: 'CW',
   tty: 'code_whix@tty1',
-  role: 'Systems Engineer, Full-Stack Dev & Security Student',
+  role: 'Full-Stack Developer, Hosting Specialist & Cybersecurity Student',
   availability: 'STATUS: ONLINE',
   email: 'codewhix.dev@gmail.com',
   bio: '6+ years in cloud hosting and game-server systems. Now building full-stack web apps, security tooling like sec//scan, interning at WPTI, and pursuing cybersecurity.',

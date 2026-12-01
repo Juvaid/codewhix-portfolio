@@ -52,8 +52,8 @@ const INITIAL_TERMINAL_LOG: TerminalEntry[] = [
     id: 1,
     cmd: 'whoami',
     lines: [
-      'code_whix :: Systems Engineer, Full-Stack Dev & Security Student',
-      'focus: Cloud Infrastructure, Game Servers, Web Apps & Cybersecurity',
+      'code_whix :: Full-Stack Developer, Hosting Specialist & Cybersecurity Student',
+      'focus: Cloud Hosting, Game Servers, Web Apps & Security Tooling',
     ],
   },
 ];
@@ -380,8 +380,8 @@ export function App() {
       ];
     } else if (cmd === 'whoami') {
       lines = [
-        'code_whix :: Systems Engineer, Full-Stack Dev & Security Student',
-        'focus: Cloud Infrastructure, Game Servers, Web Apps & Cybersecurity',
+        'code_whix :: Full-Stack Developer, Hosting Specialist & Cybersecurity Student',
+        'focus: Cloud Hosting, Game Servers, Web Apps & Security Tooling',
       ];
     } else if (cmd === 'ls links/' || cmd === 'links') {
       lines = QUICK_LINKS.map((l) => `${l.mountPath} -> ${l.handle}`);
